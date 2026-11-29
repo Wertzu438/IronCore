@@ -10,25 +10,22 @@ namespace MCR_Engine.Core;
 public class Engine
 {
     private readonly Renderer _renderer;
-    private readonly Input _input;
-    private readonly Textures _textures;
-    private readonly MenuManager _menus;
     public Engine()
     {
-        _input = new Input();
-        FileManager.LoadKeys(_input);
-        _renderer = new Renderer(_input);
-        _textures = new Textures();
-        _menus = new MenuManager();
-        FileManager.LoadTextures(_textures);
+        Input = new Input();
+        FileManager.LoadKeys(Input);
+        _renderer = new Renderer(Input);
+        Textures = new Textures();
+        Menus = new MenuManager();
+        FileManager.LoadTextures(Textures);
     }
     public static bool TerminalInForeground => IsTerminalInForeground();
     public int FramesPerSecond => _renderer.FramesPerSecond;
-    public Input Input => _input;
-    public Textures Textures => _textures;
-    public MenuManager Menus => _menus;
     public UIManager UI => _renderer.UI;
     public Camera Camera => _renderer.Camera;
+    public Input Input { get; }
+    public Textures Textures { get; }
+    public MenuManager Menus { get; }
     public void Run(IGameProject game)
     {   
         ProgramState state = ProgramState.Menu;
@@ -54,7 +51,7 @@ public class Engine
         _renderer.SetScene = scene;
     }
     public void UpdateRenderAction(ProcessAction newAction) => _renderer.ChangeAction(newAction);
-    public void UpdateInputAction(ProcessAction newAction) => _input.ChangeAction(newAction);
+    public void UpdateInputAction(ProcessAction newAction) => Input.ChangeAction(newAction);
     public static bool Contains<T>(T searchedType, T[] types) => types.Contains(searchedType);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId( IntPtr hWnd, out uint processId);

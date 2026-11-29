@@ -39,11 +39,6 @@ public class MenuManager
         {
             if (screenType == null)
                 return _menus[0];
-            foreach (Menu menu in _menus)
-            {
-                if (menu.GetType() == screenType)
-                    return menu;
-            }
-            throw new KeyNotFoundException("Screen not found");
+            return _menus.Find(m => m.GetType() == screenType) ?? throw new KeyNotFoundException("Screen not found");;
         }
     }

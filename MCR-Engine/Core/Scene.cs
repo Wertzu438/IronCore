@@ -12,7 +12,6 @@ public class Scene
     private readonly Pixel[,] _pixels;
     private readonly RGB[,] _backgroundTexture;
     private readonly Camera _camera;
-    private Objects _objects;
     public Scene(Camera camera, int width, int height, RGB[,] backgroundTexture)
     {
         if (height % 2 != 0)
@@ -20,9 +19,9 @@ public class Scene
         _camera = camera;
         _backgroundTexture = backgroundTexture;
         _pixels = Create(width, height);
-        _objects = new Objects(this);
+        Objects = new Objects(this);
     }
-    public Objects Objects => _objects;
+    public Objects Objects { get; private set; }
     public int Width => _pixels.GetLength(0);
     public int Height => _pixels.GetLength(1);
     private int BackgroundWidth => _backgroundTexture.GetLength(0);
@@ -41,7 +40,7 @@ public class Scene
             for (int x = xStart; x < xEnd; x++)
             {
                 RGB? rgb = null;
-                GameObject? gameObject = _objects.GetObjectMapPixel(x, y);
+                GameObject? gameObject = Objects.GetObjectMapPixel(x, y);
                 if (gameObject is not null && gameObject.Visible)
                 {
                     rgb = gameObject.GetColor(x - gameObject.X, y - gameObject.Y);
@@ -53,9 +52,9 @@ public class Scene
     }
     public void SetSpriteSnapshot(Objects objects)
     {
-        if (ReferenceEquals(objects, _objects))
+        if (ReferenceEquals(objects, Objects))
             throw new ArgumentException("Sprites cannot be the same.");
-        _objects = objects;
+        Objects = objects;
     }
     public bool ValidPixelCoordinates(int x, int y) => x >= 0 && y >= 0 && x < Width && y < Height;
     internal Pixel GetPixel(int x, int y)

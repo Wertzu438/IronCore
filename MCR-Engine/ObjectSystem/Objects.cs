@@ -175,11 +175,6 @@ public class Objects : IEnumerable<GameObject>
             }
         } while (true);
     }
-    private void MoveObjects()
-    {
-        foreach (GameObject gameObject in _objects)
-            gameObject.TickUpdate();
-    }
     private void UpdateMap()
     {
         ClearMap();
@@ -207,6 +202,7 @@ public class Objects : IEnumerable<GameObject>
                 for (int x = 0; x < sW; x++)
                     _map[layer][x, y] = null;
     }
+    private void MoveObjects() => _objects.ForEach(g => g.TickUpdate());
     private static bool ObjectsOverlap(GameObject s1, GameObject s2)
     {
         for (int y = 0; y < s1.Height; y++)
