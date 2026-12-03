@@ -53,7 +53,7 @@ public class UIManager
         foreach (UIElement element in _elements)
         {
             element.Update();
-            if (element is InfoBox { ShowFunc: false })
+            if (element is InfoBox { ShowBoxFunc: false })
                 continue;
             if (!(OnOutput(element.X, element.Y) && OnOutput(element.X + element.Width - 1, element.Y + element.Height - 1) && element.Visible))
                 continue;
