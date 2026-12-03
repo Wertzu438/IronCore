@@ -8,8 +8,9 @@ public class InfoBox : UIElement
     private const char FrameOutput = '▀', Separator = '▬';
     private const char CenterChar = '-', SpecialTextAndCenterChar = '!';
     private readonly RGB _textColor, _specialTextColor, _borderColor, _backgroundColor;
+    private readonly Func<bool>? _show;
     private string[][] _content;
-    public InfoBox(int width, int height, int x, int y, bool staticBox, bool visible = true, bool dontFlipX = true, bool dontFlipY = true) : 
+    public InfoBox(int width, int height, int x, int y, bool staticBox, bool visible = true, bool dontFlipX = true, bool dontFlipY = true, Func<bool> show = null) : 
         base(width, height, x, y, staticBox, visible, dontFlipX, dontFlipY)
     {
         if (width < 0 || height < 0)
@@ -19,8 +20,10 @@ public class InfoBox : UIElement
         _textColor = new RGB(255, 255, 255);
         _borderColor = new RGB(120, 120, 120);
         _backgroundColor = new RGB(0, 0, 0);
+        _show = show;
         _content = [];
     }
+    public bool ShowFunc => _show?.Invoke() ?? true;
     public void UpdateSize(int width, int height)
     {
         if (width < 0 || height < 0)
