@@ -8,22 +8,26 @@ public class InfoBox : UIElement
     private const char FrameOutput = '▀', Separator = '▬';
     private const char CenterChar = '-', SpecialTextAndCenterChar = '!';
     private readonly RGB _textColor, _specialTextColor, _borderColor, _backgroundColor;
-    private readonly Func<bool>? _showFunc;
+    private readonly Func<bool> _visibleFunc;
     private string[][] _content;
-    public InfoBox(int width, int height, int x, int y, bool staticBox, bool visible = true, bool dontFlipX = true, bool dontFlipY = true, Func<bool>? showFunc = null) : 
-        base(width, height, x, y, staticBox, visible, dontFlipX, dontFlipY)
+    public InfoBox(int width, int height, int x, int y, bool staticBox, Func<bool> visible, bool dontFlipX = true, bool dontFlipY = true) : 
+        base(width, height, x, y, staticBox, visible(), dontFlipX, dontFlipY)
     {
         if (width < 0 || height < 0)
             throw new ArgumentException("Width and height must be positive");
-        Visible = visible;
+        _visibleFunc = !visible() ? () => true : visible;
+        Visible = visible();
         _specialTextColor = new RGB(255, 255, 150);
         _textColor = new RGB(255, 255, 255);
         _borderColor = new RGB(120, 120, 120);
         _backgroundColor = new RGB(0, 0, 0);
-        _showFunc = showFunc;
         _content = [];
     }
-    public bool ShowBoxFunc => _showFunc?.Invoke() ?? true;
+    public override bool Visible
+    {
+        get => base.Visible && _visibleFunc();
+        set => base.Visible = value;
+    }
     public void UpdateSize(int width, int height)
     {
         if (width < 0 || height < 0)

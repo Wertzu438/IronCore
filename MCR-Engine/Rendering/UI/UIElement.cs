@@ -32,7 +32,7 @@ public abstract class UIElement
     }
     public int Width => Buffer.GetLength(0);
     public int Height => Buffer.GetLength(1);
-    public bool Visible { get; set; }
+    public virtual bool Visible { get; set; }
     protected UIManager UI => _ui ?? throw new NullReferenceException("UI element has not been initialized");
     public UIPixel? GetUIPixel(int x, int y)
     {
