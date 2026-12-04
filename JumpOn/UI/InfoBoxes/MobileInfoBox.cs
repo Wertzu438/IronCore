@@ -6,7 +6,7 @@ namespace JumpOn.UI.InfoBoxes;
 public class MobileInfoBox : InfoBox
 {
     private GameObject? _usedBy;
-    public MobileInfoBox() : base(3, 3, 0, 0, false, false)
+    public MobileInfoBox() : base(3, 3, 0, 0, false, () => false)
     {
         _usedBy = null;
     }

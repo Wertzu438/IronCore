@@ -11,8 +11,8 @@ public class MenuManager
         private readonly List<Menu> _menus;
         internal MenuManager()
         {
-            _menuBox = new InfoBox(MenuWidth, MenuHeight, InfoBoxX, InfoBoxY, true, true);
-            _infoBox = new InfoBox(17, 3, 2, 2, true, true, false, false, ShowWindowSizeInfo);
+            _menuBox = new InfoBox(MenuWidth, MenuHeight, InfoBoxX, InfoBoxY, true, () => true);
+            _infoBox = new InfoBox(17, 3, 2, 1, true, ShowWindowSizeInfo, true, false);
             _menus = [];
         }
         public static int InfoBoxX => (Console.WindowWidth - 2) / 2 - MenuWidth / 2;
