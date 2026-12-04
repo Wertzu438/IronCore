@@ -44,12 +44,12 @@ public class Game
         _engine.SetRenderScene(_scene = SceneLoader.Read($"level{level}", _engine, _mobileInfoBox, _clock));
         _otherInfoBoxes = [
             (InfoBox)UI.Add(new InfoBox(25, 3, 2, 1, true, () => false, dontFlipX: false, dontFlipY: false)),
-            (InfoBox)UI.Add(new InfoBox(20, 4, 2, 1, true, () => false)),
+            (InfoBox)UI.Add(new InfoBox(20, 4, 2, 1, true, () => true)),
         ];
         _sideBar = [
-            (InfoBox)UI.Add(new InfoBox(22, 6, 2, 1, true, () => false, dontFlipX: false)), 
-            (InfoBox)UI.Add(new InfoBox(22, 6, 2, 8, true, () => false, dontFlipX: false)), 
-            (InfoBox)UI.Add(new InfoBox(22, 8, 2, 15, true, () => false, dontFlipX: false)),
+            (InfoBox)UI.Add(new InfoBox(22, 6, 2, 1, true, () => true, dontFlipX: false)), 
+            (InfoBox)UI.Add(new InfoBox(22, 6, 2, 8, true, () => true, dontFlipX: false)), 
+            (InfoBox)UI.Add(new InfoBox(22, 8, 2, 15, true, () => true, dontFlipX: false)),
         ];
         _player = (Player)_scene.Objects.Add(new Player(0, 0, Textures, Input, _clock));
         _pathFinding = new PathFinding(_scene);

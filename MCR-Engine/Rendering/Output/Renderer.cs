@@ -8,7 +8,7 @@ namespace MCR_Engine.Rendering.Output;
 
 internal class Renderer : ProcessBase
 {
-    public const int Zoom = 2;
+    public const int Zoom = 1;
     private const string ANSIForeground = "\e[38;2;", ANSIBackground = "\e[48;2;";
     private readonly StringBuilder _output;
     private readonly StreamWriter _writer;
@@ -66,12 +66,8 @@ internal class Renderer : ProcessBase
             Camera.RecalculateOffset(_lastDeltaTime);
             _output.Clear();
             UI.UpdateMap();
-            int startX, startY, maxX, maxY;
-            lock (Camera)
-            {
-                startX = Camera.XOffset; startY = Camera.YOffset;
-                maxX = Camera.GetRenderBorderX(startX); maxY = Camera.GetRenderBorderY(startY);
-            }
+            int startX = Camera.XOffset, startY = Camera.YOffset;
+            int maxX = Camera.GetRenderBorderX(startX), maxY = Camera.GetRenderBorderY(startY);
             for (int y = startY; y < maxY; y += 2)
             {
                 for (int x = startX; x < maxX; x++)
