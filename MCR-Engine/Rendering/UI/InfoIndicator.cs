@@ -20,8 +20,8 @@ public class InfoIndicator : UIElement
         Buffer = CreateBuffer(2, 1);
         _visible = visible;
     }
-    private int ObjX => (_followingObject.X + _followingObject.Width/2) * Renderer.Zoom - UI.LastXOffset;
-    private int ObjY => (_followingObject.Y + _followingObject.Height/2) * Renderer.Zoom - UI.LastYOffset;
+    private int ObjX => (_followingObject.X + _followingObject.Width/2) - UI.LastXOffset;
+    private int ObjY => (_followingObject.Y + _followingObject.Height/2) - UI.LastYOffset;
     internal override void Update()
     {
         Visible = !(ObjX >= 0 && ObjY / 2 >= 0 && ObjX < UI.UIMapWidth && ObjY / 2 < UI.UIMapHeight) && _followingObject.Visible && _visible(); 

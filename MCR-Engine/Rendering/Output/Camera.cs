@@ -7,11 +7,11 @@ namespace MCR_Engine.Rendering.Output;
 
 public class Camera
 {
-    private const double CameraInputSpeedX = 110 * Renderer.Zoom, CameraInputSpeedY = 110 * Renderer.Zoom;
+    private const double CameraInputSpeedX = 110, CameraInputSpeedY = 110;
     private const double CameraDeadZoneLeft = 0.23, CameraDeadZoneRight = 0.30;
     private const double CameraDeadZoneTop = 0.25, CameraDeadZoneBottom = 0.20;
-    private const double CinematicSpeedX = 80 * Renderer.Zoom, CinematicSpeedY = 80 * Renderer.Zoom;
-    private const double MinMaxVelocityX = 20 * Renderer.Zoom, MinMaxVelocityY = MinMaxVelocityX;
+    private const double CinematicSpeedX = 80, CinematicSpeedY = 80;
+    private const double MinMaxVelocityX = 20, MinMaxVelocityY = MinMaxVelocityX;
     private const string UpKey = "Up", DownKey = "Down", LeftKey = "Left", RightKey = "Right";
     private readonly Renderer _render;
     private readonly Key[] _movementKeys;
@@ -44,7 +44,7 @@ public class Camera
         {
             if (_followedObject is null)
                 return 0;
-            return (_followedObject.X + _followedObject.Width / 2) * Renderer.Zoom;
+            return (_followedObject.X + _followedObject.Width / 2);
         }
     }
     private int ObjY
@@ -53,7 +53,7 @@ public class Camera
         {
             if (_followedObject is null)
                 return 0;
-            return (_followedObject.Y + _followedObject.Height / 2) * Renderer.Zoom;
+            return (_followedObject.Y + _followedObject.Height / 2);
         }
     }
     private double ObjVelocityX
@@ -62,7 +62,7 @@ public class Camera
         {
             if (_followedObject is not MovingObject mO)
                 return 0;
-            return Math.Abs(mO.GetVelocity().X) * Renderer.Zoom;
+            return Math.Abs(mO.GetVelocity().X);
         }
     }
     private double ObjVelocityY
@@ -71,7 +71,7 @@ public class Camera
         {
             if (_followedObject is not MovingObject mO)
                 return 0;
-            return Math.Abs(mO.GetVelocity().Y) * Renderer.Zoom;
+            return Math.Abs(mO.GetVelocity().Y);
         }
     }
     public void RecalculateOffset(float deltaTime)
@@ -97,8 +97,8 @@ public class Camera
     }
     public void GoToCoordinates(int x, int y)
     {
-        _moveToX = x * Renderer.Zoom;
-        _moveToY = y * Renderer.Zoom;
+        _moveToX = x;
+        _moveToY = y;
         while (CinematicCamera)
         {
             Thread.Sleep(10);

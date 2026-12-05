@@ -8,7 +8,6 @@ namespace MCR_Engine.Rendering.Output;
 
 internal class Renderer : ProcessBase
 {
-    public const int Zoom = 1;
     private const string ANSIForeground = "\e[38;2;", ANSIBackground = "\e[48;2;";
     private readonly StringBuilder _output;
     private readonly StreamWriter _writer;
@@ -34,8 +33,8 @@ internal class Renderer : ProcessBase
     }
     public UIManager UI { get; }
     public Camera Camera { get; }
-    public int PixelMapWidth => (_pairs is null ? Console.WindowWidth : _pairs.GetLength(0)) * Zoom;
-    public int PixelMapHeight => (_pairs is null ? Console.WindowHeight : _pairs.GetLength(1)) * Zoom;
+    public int PixelMapWidth => (_pairs is null ? Console.WindowWidth : _pairs.GetLength(0));
+    public int PixelMapHeight => (_pairs is null ? Console.WindowHeight : _pairs.GetLength(1));
     public int FramesPerSecond => (int)(1 / _lastDeltaTime); 
     public Scene SetScene
     {
@@ -75,9 +74,7 @@ internal class Renderer : ProcessBase
                     UIPixel? uiPixel = UI.GetUIPixelOutput(x - startX, y / 2 - startY / 2);
                     if (uiPixel is null)
                     {
-                        int zoomX = x / Zoom, upperZoomY = y / Zoom,
-                        lowerZoomY = (y + 1) / Zoom;
-                        AppendPair(_pairs[zoomX, upperZoomY], _pairs[zoomX, lowerZoomY]);
+                        AppendPair(_pairs[x, y], _pairs[x, y + 1]);
                     }
                     else AppendUIPixel(uiPixel);
                 }
