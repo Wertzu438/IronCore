@@ -12,6 +12,7 @@ public class Scene
     private readonly Pixel[,] _pixels;
     private readonly RGB[,] _backgroundTexture;
     private readonly Camera _camera;
+    private double _backgroundAdd;
     public Scene(Camera camera, int width, int height, RGB[,] backgroundTexture)
     {
         if (height % 2 != 0)
@@ -20,6 +21,7 @@ public class Scene
         _backgroundTexture = backgroundTexture;
         _pixels = Create(width, height);
         Objects = new Objects(this);
+        _backgroundAdd = 0;
     }
     public Objects Objects { get; private set; }
     public int Width => _pixels.GetLength(0);
@@ -45,7 +47,7 @@ public class Scene
                 {
                     rgb = gameObject.GetColor(x - gameObject.X, y - gameObject.Y);
                 }
-                rgb ??= _backgroundTexture[x % backgroundWidth, y % backgroundHeight];
+                rgb ??= _backgroundTexture[(x + (int)(_backgroundAdd += deltaTime / 20000)) % backgroundWidth, y % backgroundHeight];
                 _pixels[x, y].SetNewRGB((RGB)rgb);
             }
         }

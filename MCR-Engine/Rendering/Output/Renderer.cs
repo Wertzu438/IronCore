@@ -19,12 +19,12 @@ internal class Renderer : ProcessBase
     private float _lastDeltaTime;
     public Renderer(Input input)
     {
+        Camera = new Camera(this, input);
+        UI = new UIManager(this);
         _output = new StringBuilder();
         _stopwatch = new Stopwatch();
         _writer =  new StreamWriter(Console.OpenStandardOutput());
         _thread = new Thread(Loop);
-        Camera = new Camera(this, input);
-        UI = new UIManager(this);
         _currentBackgroundColor = default;
         _currentForegroundColor = default;
         _pairs = null;
