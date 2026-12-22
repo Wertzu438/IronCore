@@ -37,6 +37,7 @@ public class InfoBox : UIElement
     public void UpdateContent(string[][] content) => _content = content;
     internal override void Update()
     {
+        ClearBuffer();
         SetUIBorderInBuffer();
         SetContentInBuffer(_content);
     }
@@ -50,8 +51,8 @@ public class InfoBox : UIElement
     }
     private void ClearBuffer()
     {
-        for (int y = 1; y < Height - 1; y++)
-        for (int x = 1; x < Width - 1; x++)
+        for (int y = 0; y < Height; y++)
+        for (int x = 0; x < Width; x++)
             Buffer[x, y].SetOutput(" ", _textColor, _backgroundColor);
     }
     private void SetUIBorderInBuffer()
@@ -72,7 +73,6 @@ public class InfoBox : UIElement
     }
     private void SetContentInBuffer(string[][] content)
     {
-        ClearBuffer();
         int y = 1;
         for (int paragraphIndex = 0; paragraphIndex < content.Length; paragraphIndex++)
         {
