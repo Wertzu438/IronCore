@@ -44,5 +44,5 @@ public class MenuManager
                 return _menus[0];
             return _menus.Find(m => m.GetType() == screenType) ?? throw new KeyNotFoundException("Screen not found");;
         }
-        private static bool ShowWindowSizeInfo() => Console.WindowWidth < 180;
+        private static bool ShowWindowSizeInfo() => Console.WindowWidth < 150;
     }
