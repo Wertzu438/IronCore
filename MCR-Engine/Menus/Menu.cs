@@ -7,11 +7,9 @@ namespace MCR_Engine.Menus;
 public abstract class Menu
 {
     protected readonly Key[] Keys;
-    protected readonly Input Input;
-    protected Menu(Input input, Key[] keys)
+    protected Menu(params Key[] keys)
     {
         Keys = keys;
-        Input = input;
     }
     public ProgramState Launch(InfoBox infoBox, out Type? nextScreen)
     {
@@ -26,7 +24,7 @@ public abstract class Menu
     {
         while (Keys.Length > 0)
         {
-            SetInfoBoxStats(infoBox);
+            CenterUpdateSizeInfoBox(infoBox);
             foreach (var key in Keys)
             {
                 if (key.Pressed)
@@ -36,7 +34,7 @@ public abstract class Menu
         }
         return null;
     }
-    private static void SetInfoBoxStats(InfoBox infoBox)
+    private static void CenterUpdateSizeInfoBox(InfoBox infoBox)
     {
         infoBox.X = MenuManager.InfoBoxX; infoBox.Y = MenuManager.InfoBoxY;
         infoBox.UpdateSize(MenuManager.MenuWidth, MenuManager.MenuHeight);

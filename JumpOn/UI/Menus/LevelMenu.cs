@@ -9,7 +9,7 @@ namespace JumpOn.UI.Menus;
 public class LevelMenu : Menu
 {
     private readonly Account _account;
-    public LevelMenu(Account account, Input input) : base(input, [input.Get("G"), input.Get("Enter"), input.Get("Up"), input.Get("Down")])
+    public LevelMenu(Account account, Input input) : base(input.Get("G"), input.Get("Enter"), input.Get("Up"), input.Get("Down"))
     {
         _account = account;
     }

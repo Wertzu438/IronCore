@@ -9,7 +9,7 @@ namespace JumpOn.UI.Menus;
 
 public class InfoMenu : Menu
 {
-    public InfoMenu(Input input) : base(input, [input.Get("Enter")])
+    public InfoMenu(Input input) : base(input.Get("Enter"))
     {
 
     }

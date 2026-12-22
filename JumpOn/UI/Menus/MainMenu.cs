@@ -9,7 +9,7 @@ namespace JumpOn.UI.Menus;
 public class MainMenu : Menu
 {
     private readonly Account _account;
-    public MainMenu(Account account, Input input) : base(input, [input.Get("L"), input.Get("I"), input.Get("A"), input.Get("B"), input.Get("E")])
+    public MainMenu(Account account, Input input) : base(input.Get("L"), input.Get("I"), input.Get("A"), input.Get("B"), input.Get("E"))
     {
         _account = account;
     }

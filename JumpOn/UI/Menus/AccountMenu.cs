@@ -10,7 +10,7 @@ public class AccountMenu : Menu
 {
     private readonly Account _account;
     private readonly Action<ProcessAction> _renderAction;
-    public AccountMenu(Account account, Input input, Action<ProcessAction> changeRenderAction) : base(input, [input.Get("Enter"), input.Get("R")])
+    public AccountMenu(Account account, Input input, Action<ProcessAction> changeRenderAction) : base(input.Get("Enter"), input.Get("R"))
     {
         _account = account;
         _renderAction = changeRenderAction;
@@ -18,8 +18,8 @@ public class AccountMenu : Menu
     protected override string[][] UpdateContent()
     {
         if (_account.ValidName)
-            return [Application.GetGameHeading(), ["!ACCOUNTMANAGER"], ["💾 Account vorhanden: Ja", $"👤 Name: {_account.Name}", $" ", " "], [$"-[R] Account löschen        [ENTER] Hauptmenü"]];
-        return [Application.GetGameHeading(), ["!ACCOUNTMANAGER"], [$"💾 Account vorhanden: Nein", "👤 Name: ", " ", " "], [$"-[EINGABE] Name eingeben        [ENTER] Bestätigen"]];
+            return [Application.GetGameHeading(), ["!ACCOUNTMANAGER"], ["💾 Account vorhanden: Ja", $"👤 Name: {_account.Name}", "", ""], [$"-[R] Account löschen        [ENTER] Hauptmenü"]];
+        return [Application.GetGameHeading(), ["!ACCOUNTMANAGER"], ["💾 Account vorhanden: Nein", "👤 Name: ", "", ""], [$"-[EINGABE] Name eingeben        [ENTER] Bestätigen"]];
     }
     protected override void AfterUpdateContent(UIElement infoBox)
     {
