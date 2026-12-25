@@ -1,4 +1,6 @@
-﻿namespace MCR_Engine.Core;
+﻿using MCR_Engine.Core;
+
+namespace MCR_Engine.TextureSystem;
 
 public class Textures
 {
@@ -9,9 +11,9 @@ public class Textures
     }
     public int TextureCount => _textures.Count;
     public void AddTexture(string textureName, RGB?[,] texture) => _textures.Add(textureName, texture);
-    public RGB?[,] Get(string textureName) => _textures.TryGetValue(textureName, out RGB?[,] texture) ? texture : throw new KeyNotFoundException($"Texture {textureName} was not found");
-    public int GetTextureWidth(string textureName) => Get(textureName).GetLength(0);
-    public int GetTextureHeight(string textureName) => Get(textureName).GetLength(1);
+    public RGB?[,] Get(string textureName) => _textures.TryGetValue(textureName, out RGB?[,]? texture) ? texture : throw new KeyNotFoundException($"Texture {textureName} was not found");
+    public int GetTextureWidth (string textureName) => Get(textureName).GetLength(0);
+    public int GetTextureHeight (string textureName) => Get(textureName).GetLength(1);
     public static RGB[,] ConvertNullableTexture(RGB?[,] texture)
     {
         int width = texture.GetLength(0), height = texture.GetLength(1);
