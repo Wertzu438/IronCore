@@ -31,7 +31,7 @@ public class Objects : IEnumerable<GameObject>
     public void Update(float deltaTime)
     {
         _deltaTime = deltaTime;
-        MoveObjects();
+        UpdateObjects();
         UpdateMap();
     }
     public GameObject Add(GameObject gameObject)
@@ -199,20 +199,16 @@ public class Objects : IEnumerable<GameObject>
         int sW = _scene.Width, sH = _scene.Height;
         for (int layer = GameObject.MinLayer; layer < GameObject.MaxLayer; layer++)
             for (int y = 0; y < sH; y++)
-                for (int x = 0; x < sW; x++)
-                    _map[layer][x, y] = null;
+            for (int x = 0; x < sW; x++)
+                _map[layer][x, y] = null;
     }
-    private void MoveObjects() => _objects.ForEach(g => g.TickUpdate());
+    private void UpdateObjects() => _objects.ForEach(g => g.TickUpdate());
     private static bool ObjectsOverlap(GameObject s1, GameObject s2)
     {
         for (int y = 0; y < s1.Height; y++)
-        {
-            for (int x = 0; x < s1.Width; x++)
-            {
-                if (s1.GetColor(x, y) != null && s2.CoordinatesOnObject(s1.X + x, s1.Y + y) && s2.GetColor(s1.X - s2.X + x, s1.Y - s2.Y + y) != null)
-                    return true;
-            }
-        }
+        for (int x = 0; x < s1.Width; x++)
+            if (s1.GetColor(x, y) != null && s2.CoordinatesOnObject(s1.X + x, s1.Y + y) && s2.GetColor(s1.X - s2.X + x, s1.Y - s2.Y + y) != null)
+                return true;
         return false;
     }
     private static bool ObjectBordersTouching(GameObject o1, GameObject o2)
