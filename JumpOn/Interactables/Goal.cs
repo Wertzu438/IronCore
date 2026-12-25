@@ -7,30 +7,25 @@ using MCR_Engine.Core;
 using MCR_Engine.InputSystem;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.Rendering.UI;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Interactables;
 
 public class Goal : Interactable
 {
     private const string KeyName = "E", OpenTextureName = "goalOpen", CloseTextureName = "goalClosed";
-    private readonly RGB?[,] _openTexture;
-    private readonly RGB?[,] _closedTexture;
     private readonly Key _interactingKey;
     private readonly MobileInfoBox _infoBox;
     private GameKey[]? _keys;
     private bool _open;
-    public Goal(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, textures.Get(CloseTextureName), true)
+    public Goal(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures), true)
     {
-        _openTexture = textures.Get(OpenTextureName);
-        _closedTexture = textures.Get(CloseTextureName);
         _interactingKey = input.Get(KeyName);
         _infoBox = infoBox;
         _open = false;
     }
-    private Goal(int x, int y, RGB?[,] openTexture, RGB?[,] closedTexture, Key interactingKey, MobileInfoBox infoBox) : base(x, y, closedTexture, true)
+    private Goal(int x, int y, Texture texture, Key interactingKey, MobileInfoBox infoBox) : base(x, y, texture, true)
     {
-        _openTexture = openTexture;
-        _closedTexture = closedTexture;
         _interactingKey = interactingKey;
         _infoBox = infoBox;
         _open = false;
@@ -40,7 +35,7 @@ public class Goal : Interactable
     public int CollectedKeysAmount => Collectable.CollectedAmount(Keys);
     private bool CollectedAllKeys => Collectable.AreAllCollected(Keys);
     private GameKey[] Keys => _keys ?? throw new NullReferenceException("Keys cannot be null.");
-    public override GameObject? Clone(Objects objects) => new Goal(X, Y, _openTexture, _closedTexture, _interactingKey, _infoBox);
+    public override GameObject? Clone(Objects objects) => new Goal(X, Y, Texture, _interactingKey, _infoBox);
     protected override bool IsObjectInteracting(GameObject gameObject)
     {
         bool playerInteracting = base.IsObjectInteracting(gameObject) && gameObject is Player;
@@ -49,7 +44,7 @@ public class Goal : Interactable
             return false;
         _open = true;
         _infoBox.Visible = false;
-        SetNewTexture(_openTexture);
+        Texture.Change(OpenTextureName);
         Thread.Sleep(350);
         return true;
     }
@@ -79,4 +74,5 @@ public class Goal : Interactable
         ui.Add(new InfoIndicator(goals[0], "🚩", () => goals[0].CollectedAllKeys));
         return goals[0];
     }
+    private static Texture GetTexture(Textures textures) => new Texture(CloseTextureName, textures);
 }

@@ -4,6 +4,7 @@ using JumpOn.UI.InfoBoxes;
 using MCR_Engine.Core;
 using MCR_Engine.InputSystem;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Collectables;
 
@@ -11,18 +12,15 @@ public class Medkit : Collectable
 {
     private const string KeyName = "E", TextureName = "medkit";
     private const double HealAmount = 2;
-    private readonly RGB?[,] _texture;
     private readonly Key _interactingKey;
     private readonly MobileInfoBox _infoBox;
-    public Medkit(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, textures.Get(TextureName))
+    public Medkit(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures))
     {
-        _texture = textures.Get(TextureName);
         _interactingKey = input.Get(KeyName);
         _infoBox = infoBox;
     }
-    private Medkit(int x, int y, RGB?[,] texture, Key interactingKey, MobileInfoBox infoBox, bool collected) : base(x, y, texture)
+    private Medkit(int x, int y, Texture texture, Key interactingKey, MobileInfoBox infoBox, bool collected) : base(x, y, texture)
     {
-        _texture = texture;
         _infoBox = infoBox;
         _interactingKey = interactingKey;
         Collected = collected;
@@ -37,7 +35,7 @@ public class Medkit : Collectable
         player!.Heal(HealAmount);
         IsCollected = true;
     }
-    public override GameObject? Clone(Objects objects) => new Medkit(X, Y, _texture, _interactingKey, _infoBox, Collected);
+    public override GameObject? Clone(Objects objects) => new Medkit(X, Y, Texture, _interactingKey, _infoBox, Collected);
     private void UpdateInfoBox(bool interacting)
     {
         if (interacting)
@@ -49,4 +47,5 @@ public class Medkit : Collectable
             _infoBox.UsedBy = null;
         }
     }
+    private static Texture GetTexture(Textures texture) => new Texture(TextureName, texture);
 }

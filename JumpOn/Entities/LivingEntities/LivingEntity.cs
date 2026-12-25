@@ -1,16 +1,15 @@
 ﻿using JumpOn.Entities.OtherEntities;
 using JumpOn.Interactables;
 using MCR_Engine.Core;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Entities.LivingEntities;
 
 public abstract class LivingEntity : Entity
 {
-    protected readonly RGB?[,] DeadTexture;
     private Interactable? _currentInteractable;
-    protected LivingEntity(int x, int y, int maxHealth, Clock clock, Textures textures) : base(x, y, maxHealth, clock)
+    protected LivingEntity(int x, int y, int maxHealth, Clock clock, Texture texture) : base(x, y, maxHealth, clock, texture)
     {
-        DeadTexture = textures.Get("deadEntity");
         _currentInteractable = null;
     }
     protected abstract double WalkingSpeed { get; }

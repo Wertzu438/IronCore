@@ -5,6 +5,7 @@ using MCR_Engine.Core;
 using MCR_Engine.InputSystem;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.Rendering.Output;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Interactables;
 
@@ -13,19 +14,15 @@ public class Switch : Interactable
     private const double WaitingIntervalMs = 500;
     private const string TextureName = "switch", KeyName = "E";
     private readonly MobileInfoBox _infoBox;
-    private readonly RGB?[,] _pulledTexture;
-    private readonly RGB?[,] _unpulledTexture;
     private readonly Key _interactingKey;
     private readonly GameObject _connectedObject;
     private readonly Camera _camera;
     private readonly Clock _clock;
     private int _lastMsPulled;
     private bool _pulled;
-    public Switch(int x, int y, GameObject connectedObject, Input input, Camera camera, MobileInfoBox infoBox, Textures textures, Clock clock) : base(x, y, textures.Get(TextureName), true)
+    public Switch(int x, int y, GameObject connectedObject, Input input, Camera camera, MobileInfoBox infoBox, Textures textures, Clock clock) : base(x, y, GetTexture(textures), true)
     {
         _infoBox = infoBox;
-        _unpulledTexture = textures.Get(TextureName);
-        _pulledTexture = Textures.MirrorLeftRight(textures.Get(TextureName));
         _interactingKey = input.Get(KeyName);
         _connectedObject = connectedObject;
         _camera = camera;
@@ -33,19 +30,17 @@ public class Switch : Interactable
         _lastMsPulled = 0;
         _pulled = false;
     }
-    private Switch(int x, int y, GameObject connectedObject, Key interactingKey, Camera camera, MobileInfoBox infoBox, RGB?[,] pulledTexture, RGB?[,] unpulledTexture, Clock clock) : base(x, y, unpulledTexture, true)
+    private Switch(int x, int y, Texture texture, GameObject connectedObject, Key interactingKey, Camera camera, MobileInfoBox infoBox, Clock clock) : base(x, y, texture, true)
     {
         _connectedObject = connectedObject;
         _interactingKey = interactingKey;
         _camera = camera;
         _infoBox = infoBox;
-        _pulledTexture = pulledTexture;
-        _unpulledTexture = unpulledTexture;
         _clock = clock;
         _lastMsPulled = 0;
         _pulled = false;
     }
-    public override GameObject? Clone(Objects objects) => new Switch(X, Y, objects.Get(objects.Count - 1), _interactingKey, _camera, _infoBox, _pulledTexture, _unpulledTexture, _clock);
+    public override GameObject? Clone(Objects objects) => new Switch(X, Y, Texture, objects.Get(objects.Count - 1), _interactingKey, _camera, _infoBox, _clock);
     protected override bool IsObjectInteracting(GameObject gameObject)
     {
         bool playerInteracting = base.IsObjectInteracting(gameObject) && gameObject is Player;
@@ -55,7 +50,7 @@ public class Switch : Interactable
         SwipeCameraOnConnectedObject();
         _lastMsPulled = _clock.PassedMilliSeconds;
         _pulled = !_pulled;
-        SetNewTexture(GetCurrentTexture());
+        Texture.Mirror();
         return true;
     }
     private void UpdateInfoBox(bool playerInteracting)
@@ -69,7 +64,6 @@ public class Switch : Interactable
             _infoBox.UsedBy = null;
         }
     }
-    private RGB?[,] GetCurrentTexture() => _pulled ? _pulledTexture : _unpulledTexture;
     private async Task SwipeCameraOnConnectedObject()
     {
         if (_camera.CinematicCamera)
@@ -84,4 +78,5 @@ public class Switch : Interactable
         await Task.Delay(200);
         _camera.LockPosition = false;
     }
+    private static Texture GetTexture(Textures textures) => new Texture(TextureName, textures);
 }

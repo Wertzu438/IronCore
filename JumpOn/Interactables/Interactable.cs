@@ -3,13 +3,14 @@ using JumpOn.Entities.LivingEntities;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Interactables;
 
 public abstract class Interactable : NonSolidObject
 {
     private readonly bool _ignoreHalfCoverage;
-    public Interactable(int x, int y, RGB?[,] texture, bool ignoreHalfCoverage) : base(x, y, 0, texture)
+    public Interactable(int x, int y, Texture texture, bool ignoreHalfCoverage) : base(x, y, 0, texture)
     {
         _ignoreHalfCoverage = ignoreHalfCoverage;
     }

@@ -1,4 +1,5 @@
 ﻿using MCR_Engine.Core;
+using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.ObjectSystem;
 
@@ -6,20 +7,20 @@ public abstract class GameObject : IComparable<GameObject>
 {
     public const int MinLayer = 0, MaxLayer = 8;
     protected readonly bool HasCollision;
+    protected readonly Texture Texture;
     protected double CurrentX,  CurrentY;
     protected Objects? Objects;
     private int _layer;
-    private RGB?[,] _texture;
-    internal GameObject(int x, int y, RGB?[,] texture, int layer, bool collision)
+    internal GameObject(int x, int y, Texture texture, int layer, bool collision)
     {
         CurrentX  = x; CurrentY = y;
-        _texture = texture;
+        Texture = texture;
         Layer = layer;
         HasCollision = collision;
         Visible = true;
     }
-    public int Width => _texture.GetLength(0);
-    public int Height => _texture.GetLength(1);
+    public int Width => Texture.Width;
+    public int Height => Texture.Height;
     public bool IsCollidable => HasCollision && Visible;
     public int X
     {
@@ -75,8 +76,7 @@ public abstract class GameObject : IComparable<GameObject>
     }
     public void SetObjectManager(Objects objects) => Objects = objects ?? throw new InvalidOperationException("Sprite manager is not set.");
     public void ChangeVisibility(bool? value = null) => Visible = value ?? !Visible;
-    public RGB? GetColor(int x, int y) => _texture[x, y];
-    public void SetNewTexture(RGB?[,] texture) => _texture = texture;
+    public RGB? GetColor(int x, int y) => Texture.GetPixelColor(x, y);
     public bool CoordinatesOnObject(int x, int y) => (x >= X && y >= Y && x < X + Width && y < Y + Height);
     public abstract GameObject? Clone(Objects objects);
     protected async Task Flash(int amount, int msBetweenChange = 20)

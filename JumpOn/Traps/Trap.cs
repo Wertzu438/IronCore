@@ -2,13 +2,14 @@
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Traps;
 
 public abstract class Trap : NonSolidObject
 {
     private readonly bool _criticalDamage;
-    protected Trap(int x, int y, RGB?[,] texture, bool criticalDamage) : base(x, y, 1, texture)
+    protected Trap(int x, int y, Texture texture, bool criticalDamage) : base(x, y, 1, texture)
     {
         _criticalDamage = criticalDamage;
     }

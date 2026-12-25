@@ -4,13 +4,14 @@ using JumpOn.Traps;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Collectables;
 
 public abstract class Collectable : NonSolidObject
 {
     protected bool Collected;
-    protected Collectable(int x, int y, RGB?[,] texture) : base(x, y, 3, texture)
+    protected Collectable(int x, int y, Texture texture) : base(x, y, 3, texture)
     {
     }
     public virtual bool IsCollected

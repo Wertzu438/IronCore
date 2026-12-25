@@ -2,30 +2,26 @@
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Entities.OtherEntities;
 
 public class MovingPlatform : MovingObject
 {
-    private readonly int _xSpawn, _ySpawn;
+    private const string TextureName = "metalWall";
     private readonly double _xVelocity, _yVelocity;
+    private readonly int _xSpawn, _ySpawn;
     private readonly int _distance;
-    private readonly RGB?[,] _baseTexture;
-    private readonly int? _amount;
-    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, Textures textures, int? amount = null) : 
-        base(x, y, 1, false, Textures.DebuggingTexture(4, 4))
+    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, Textures textures, int length) : base(x, y, 1, false, GetTexture(textures, length))
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;
-        SetNewTexture(GetTexture(_baseTexture = textures.Get("metalWall"), Direction.Right, _amount = amount));
         _distance = distance;
     }
-    private MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, RGB?[,] baseTexture, int? amount = null) : 
-        base(x, y, 1, false, Textures.DebuggingTexture(4, 4))
+    private MovingPlatform(int x, int y, Texture texture, double xVelocity, double yVelocity, int distance) : base(x, y, 1, false, texture)
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;
-        SetNewTexture(GetTexture(_baseTexture = baseTexture, Direction.Right, _amount = amount));
         _distance = distance; 
     }
     private int DistanceX => (int)(_distance * (Math.Abs(VelocityX) / (Math.Sqrt(Math.Pow(VelocityX, 2) + Math.Pow(VelocityY, 2)))));
@@ -55,11 +51,6 @@ public class MovingPlatform : MovingObject
             VelocityY *= -1;
         }
     }
-    public override GameObject? Clone(Objects objects) => new MovingPlatform(_xSpawn, _ySpawn, _xVelocity, _yVelocity, _distance, _baseTexture, _amount);
-    private static RGB?[,] GetTexture(RGB?[,] baseTexture, Direction? textureExpansion, int? amount)
-    {
-        if (!(textureExpansion.HasValue && amount.HasValue) || amount.Value <= 1)
-            return baseTexture;
-        return Textures.CreateExpansion(baseTexture, textureExpansion.Value, amount.Value);
-    }
+    public override GameObject? Clone(Objects objects) => new MovingPlatform(_xSpawn, _ySpawn, Texture, _xVelocity, _yVelocity, _distance);
+    private static Texture GetTexture(Textures textures, int length) => new Texture(TextureName, textures, width: length);
 }

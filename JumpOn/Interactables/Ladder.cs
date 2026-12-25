@@ -1,29 +1,21 @@
 ﻿using JumpOn.Entities;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Interactables;
 
 public class Ladder : Interactable
 {
     private const string TextureName = "ladderPart";
-    private readonly RGB?[,] _baseTexture;
-    private readonly int _amount;
-    public Ladder(int x, int y, Textures textures, int partsCount) : base(x, y, textures.Get(TextureName), false)
+    public Ladder(int x, int y, Textures textures, int length) : base(x, y, GetTexture(textures, length), false)
     {
-        if (partsCount <= 0)
+        if (length <= 0)
             throw new ArgumentException("partsCount <= 0");
-        _baseTexture = textures.Get(TextureName);
-        _amount = partsCount;
-        SetNewTexture(CreateTexture());
     }
-    private Ladder(int x, int y, RGB?[,] baseTexture, int amount) : base(x, y, Textures.DebuggingTexture(1, 1), false)
-    {
-        _baseTexture = baseTexture;
-        _amount = amount;
-        SetNewTexture(CreateTexture());
-    }
-    public override GameObject? Clone(Objects objects) => new Ladder(X, Y, _baseTexture, _amount);
+    private Ladder(int x, int y, Texture texture) : base(x, y, texture, false)
+    { }
+    public override GameObject? Clone(Objects objects) => new Ladder(X, Y, Texture);
     protected override bool IsObjectInteracting(GameObject gameObject) => gameObject is Entity && base.IsObjectInteracting(gameObject);
     public void CenterEntity(Entity entity)
     {
@@ -32,7 +24,7 @@ public class Ladder : Interactable
             throw new ArgumentException("offset < 0");
         entity.X = X + offset;
     }
-    private RGB?[,] CreateTexture() => Textures.CreateExpansion(_baseTexture, Direction.Down, _amount);
+    private static Texture GetTexture(Textures textures, int length) => new Texture(TextureName, textures, height: length);
     public static bool IsEntityOnTopOfLadder(Entity entity)
     {
         if (!entity.IsBordersCollision(out GameObject? sprite, [typeof(Ladder)]))

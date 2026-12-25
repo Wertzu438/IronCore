@@ -1,4 +1,5 @@
 ﻿using MCR_Engine.Core;
+using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.ObjectSystem.BaseObjectTypes;
 
@@ -9,15 +10,13 @@ public abstract class GravityObject : MovingObject
     private MovingObject? _objectBeneath;
     private double _objBeneathVelocityX;
     private double _objBeneathVelocityY;
-    protected GravityObject(int x, int y, int layer, RGB?[,] texture) : base(x, y, layer, true, texture)
+    protected GravityObject(int x, int y, int layer, Texture texture) : base(x, y, layer, true, texture)
     {
         _objectBeneath = null;   
         _objBeneathVelocityX = _objBeneathVelocityY = 0;
     }
-
     protected virtual double CombinedVelocityX => VelocityX + (_objectBeneath is null ? _objBeneathVelocityX  : _objectBeneath.GetVelocity().X);
     protected virtual double CombinedVelocityY => VelocityY + (_objectBeneath is null ? _objBeneathVelocityY : _objectBeneath.GetVelocity().Y);
-    protected bool PauseGravity { get; set; }
     protected int MovingObjectsBeneath
     {
         get
@@ -32,6 +31,7 @@ public abstract class GravityObject : MovingObject
             return amount;
         }
     }
+    protected bool PauseGravity { get; set; }
     public override void TickUpdate()
     {
         if (!PauseGravity)

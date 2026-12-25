@@ -1,15 +1,14 @@
 ﻿using MCR_Engine.Core;
+using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.ObjectSystem.BaseObjectTypes;
 
 public abstract class MovingObject : GameObject
 {
     protected double VelocityX, VelocityY;
-    private readonly RGB?[,] _texture;
-    protected MovingObject(int x, int y, int layer, bool collision, RGB?[,] texture, bool visible = true) : base(x, y, texture, layer, collision)
+    protected MovingObject(int x, int y, int layer, bool collision, Texture texture, bool visible = true) : base(x, y, texture, layer, collision)
     {
         VelocityX = VelocityY = 0;
-        _texture = texture;
         ChangeVisibility(visible);
     }
     public bool Move => Math.Abs(VelocityX) + Math.Abs(VelocityY) > 0;

@@ -3,27 +3,19 @@ using JumpOn.Entities;
 using JumpOn.Entities.LivingEntities;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.CheckPoints;
 
 public class CheckPoint : Collectable
 {
     private const string ActiveTextureName = "checkPoint_2", InactiveTextureName = "checkPoint_1";
-    private readonly RGB?[,] _activeTexture;
-    private readonly RGB?[,] _inactiveTexture;
     private CheckPointManager? _checkPoints;
-    public CheckPoint(int x, int y, Textures textures) : base(x, y, textures.Get(InactiveTextureName))
+    public CheckPoint(int x, int y, Textures textures) : base(x, y, GetTexture(textures))
+    { }
+    private CheckPoint(int x, int y, Texture texture, bool collected) : base(x, y, texture)
     {
-        _activeTexture = textures.Get(ActiveTextureName);
-        _inactiveTexture = textures.Get(InactiveTextureName);
-    }
-    private CheckPoint(int x, int y, RGB?[,] activeTexture, RGB?[,] inactiveTexture, bool collected) : base(x, y, inactiveTexture)
-    {
-        _activeTexture = activeTexture;
-        _inactiveTexture = inactiveTexture;
         Collected = collected;
-        if (Collected)
-            SetNewTexture(_activeTexture);
     }
     public CheckPointManager CheckPoints
     {
@@ -44,8 +36,9 @@ public class CheckPoint : Collectable
         if (!IsPlayerTouching(out Player? player))
             return;
         Collected = true;
-        SetNewTexture(_activeTexture);
+        Texture.Change(ActiveTextureName);
         (_checkPoints ?? throw new NullReferenceException("Checkpoints was null.")).MakeSnapshot(this);
     }
-    public override GameObject? Clone(Objects objects) => new CheckPoint(X, Y, _activeTexture, _inactiveTexture, Collected);
+    public override GameObject? Clone(Objects objects) => new CheckPoint(X, Y, Texture, Collected);
+    private static Texture GetTexture(Textures textures) => new Texture(InactiveTextureName, textures);
 }

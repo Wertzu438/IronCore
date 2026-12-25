@@ -1,19 +1,16 @@
 ﻿using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Collectables;
 
 public class GameKey : Collectable
 {
     private const string TextureName = "key";
-    private readonly RGB?[,] _texture;
-    public GameKey(int x, int y, Textures textures) : base(x, y, textures.Get(TextureName))
+    public GameKey(int x, int y, Textures textures) : base(x, y, GetTexture(textures))
+    { }
+    private GameKey(int x, int y, Texture texture, bool collected) : base(x, y, texture)
     {
-        _texture = textures.Get(TextureName);
-    }
-    private GameKey(int x, int y, RGB?[,] texture, bool collected) : base(x, y, texture)
-    {
-        _texture = texture;
         Collected = collected;
         ChangeVisibility(!Collected);
     }
@@ -24,5 +21,6 @@ public class GameKey : Collectable
             IsCollected = true;
         }
     }
-    public override GameObject? Clone(Objects objects) => new GameKey(X, Y, _texture, Collected);
+    public override GameObject? Clone(Objects objects) => new GameKey(X, Y, Texture, Collected);
+    private static Texture GetTexture(Textures textures) => new Texture(TextureName, textures);
 }

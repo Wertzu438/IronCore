@@ -2,6 +2,7 @@
 using MCR_Engine.Core;
 using MCR_Engine.InputSystem;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Entities.LivingEntities;
 
@@ -12,26 +13,17 @@ public class Player : LivingEntity
         StandRight, StandLeft, Hang, Climb, WalkLeft, WalkRight
     }
     public const double MaxHealth = 5;
-    private readonly Key[] _movementKeys;
-    private readonly RGB?[][,] _standingTextures;
-    private readonly RGB?[][,] _walkingTextures;
-    private readonly RGB?[][,] _climbingTextures;
-    private readonly RGB?[][,] _hangingTextures;
-    private PlayerData _data;
+    private const string StandingTextureName = "playerStand";
+    private static readonly string[] WalkingTextureName = ["playerWalk_1", "playerWalk_2"];
+    private static readonly string[] ClimbingTextureName = ["playerLadder_1", "playerLadder_2"];
+    private static readonly string[] HangingTextureName = ["playerBar_1", "playerBar_2"];
     private (int LastCoordinateChanged, int Index) _textureInfo;
+    private readonly Key[] _movementKeys;
+    private PlayerData _data;
     private PlayerAction _action;
-    public Player(int x, int y, Textures textures, Input input, Clock clock) : base(x, y, 5, clock, textures)
+    public Player(int x, int y, Textures textures, Input input, Clock clock) : base(x, y, 5, clock, new Texture("playerStand", textures))
     {
         _movementKeys = [input.Get("A"), input.Get("D"), input.Get("Space"), input.Get("W"), input.Get("S")];
-        _standingTextures = [Textures.MirrorLeftRight(textures.Get("playerStand")), textures.Get("playerStand")];
-        _walkingTextures =
-        [
-            textures.Get("playerWalk_1"), textures.Get("playerWalk_2"),
-            Textures.MirrorLeftRight(textures.Get("playerWalk_1")),
-            Textures.MirrorLeftRight(textures.Get("playerWalk_2")),
-        ];
-        _climbingTextures = [textures.Get("playerLadder_1"), textures.Get("playerLadder_2")];
-        _hangingTextures = [textures.Get("playerBar_1"), textures.Get("playerBar_2")];
         _action = PlayerAction.StandRight;
         _textureInfo = (0, 0);
         _data = new PlayerData();
@@ -45,7 +37,7 @@ public class Player : LivingEntity
     {
         if (!Alive)
         {
-            SetNewTexture(DeadTexture);
+            Texture.Change("DeadEntity");
             PauseGravity = false;
             return;
         }
@@ -55,7 +47,8 @@ public class Player : LivingEntity
         _action = GetAction(GetDirection());
         if (Jump())
             SetNewVelocity(Direction.Up, 100);
-        SetNewTexture(GetNewTexture());
+        (string name, bool mirror) = GetNewTextureInfo();
+        Texture.Change(name, mirror: mirror);
     }
     public override bool Damage(double damage, bool critical, bool flash)
     {
@@ -115,20 +108,20 @@ public class Player : LivingEntity
         else return _action;
         return action;
     }
-    private RGB?[,] GetNewTexture()
+    private (string Name, bool mirror) GetNewTextureInfo()
     {
         if (_action is PlayerAction.StandLeft)
-            return _standingTextures[1];
+            return (StandingTextureName, false);
         if (_action is PlayerAction.StandRight)
-            return _standingTextures[0];
-        if (_action is PlayerAction.WalkRight)
-            return _walkingTextures[(_walkingTextures.Length / 2) + SetTextureIndex(_walkingTextures.Length / 2, X)];
+            return (StandingTextureName, true);
         if (_action is PlayerAction.WalkLeft)
-            return _walkingTextures[SetTextureIndex(_walkingTextures.Length / 2, X)];
+            return (WalkingTextureName[SetTextureIndex(WalkingTextureName.Length, X)], false);
+        if (_action is PlayerAction.WalkRight)
+            return (WalkingTextureName[SetTextureIndex(WalkingTextureName.Length, X)], true);
         if (_action is PlayerAction.Climb)
-            return _climbingTextures[SetTextureIndex(_climbingTextures.Length, Y)];
+            return (ClimbingTextureName[SetTextureIndex(ClimbingTextureName.Length, Y)], false);
         if (_action is PlayerAction.Hang)
-            return _hangingTextures[SetTextureIndex(_hangingTextures.Length, X)];
+            return (HangingTextureName[SetTextureIndex(HangingTextureName.Length, X)], false);
         throw new NotImplementedException();
     }
     private int SetTextureIndex(int textureCount, int coordinate)

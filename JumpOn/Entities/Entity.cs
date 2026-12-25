@@ -3,6 +3,7 @@ using JumpOn.Entities.OtherEntities;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Entities;
 
@@ -14,7 +15,7 @@ public abstract class Entity : GravityObject
     private readonly double _maxHealth;
     private double _currentHealth;
     private int _lastDamageTimeMs;
-    protected Entity(int x, int y, double maxHealth, Clock clock) : base(x, y, 1, Textures.DebuggingTexture(6, 4))
+    protected Entity(int x, int y, double maxHealth, Clock clock, Texture texture) : base(x, y, 1, texture)
     {
         _maxHealth = maxHealth;
         _currentHealth = maxHealth;
