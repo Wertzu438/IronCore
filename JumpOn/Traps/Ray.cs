@@ -1,4 +1,5 @@
-﻿using MCR_Engine.Core;
+﻿using JumpOn.Interactables;
+using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
 using MCR_Engine.TextureSystem;
@@ -11,8 +12,12 @@ public class Ray : NonSolidObject
     public Ray(int x, int y, Textures textures, int rayHeight) : base(x, y, 1, CreateTexture(textures, rayHeight), false)
     { }
     public override GameObject? Clone(Objects objects) => null;
-    public void UpdateTexture(int newHeight)
+    public void UpdateTexture()
     {
+        GameObject? obj = GetNearestObject(Direction.Down, [typeof(SolidObject), typeof(Ladder)]);
+        if (obj == null)
+            return;
+        int newHeight = obj.Y - Y + 1;
         if (newHeight == Texture.Height)
             return;
         Texture.Change(TextureName, height: newHeight);
