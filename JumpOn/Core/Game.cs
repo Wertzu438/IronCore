@@ -99,7 +99,7 @@ public class Game
                 ChangeSideBarVisibility();
                 _lastChangedSideBarVisibilityMs = _clock.PassedMilliSeconds;
             }
-        } while (!_goal.EndGame);
+        } while (!_goal.FinishedLevel);
         passedSeconds = _clock.PassedSeconds;
         gameData = _player.GameData;
         _centeredInfoBox.Show(
