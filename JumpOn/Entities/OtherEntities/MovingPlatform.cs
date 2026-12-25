@@ -12,13 +12,13 @@ public class MovingPlatform : MovingObject
     private readonly double _xVelocity, _yVelocity;
     private readonly int _xSpawn, _ySpawn;
     private readonly int _distance;
-    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, Textures textures, int length) : base(x, y, 1, false, GetTexture(textures, length))
+    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, Textures textures, int length) : base(x, y, 1, true, GetTexture(textures, length))
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;
         _distance = distance;
     }
-    private MovingPlatform(int x, int y, Texture texture, double xVelocity, double yVelocity, int distance) : base(x, y, 1, false, texture)
+    private MovingPlatform(int x, int y, Texture texture, double xVelocity, double yVelocity, int distance) : base(x, y, 1, true, texture)
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;
@@ -28,7 +28,13 @@ public class MovingPlatform : MovingObject
     private int DistanceY => (int)(_distance * (Math.Abs(VelocityY) / (Math.Sqrt(Math.Pow(VelocityX, 2) + Math.Pow(VelocityY, 2)))));
     public override void TickUpdate()
     {
+        double oldVelocityX = VelocityX;
+        double oldVelocityY = VelocityY;
         base.TickUpdate();
+        if (VelocityX != oldVelocityX)
+            VelocityX = oldVelocityX * -1;
+        if (VelocityY != oldVelocityY)
+            VelocityY = oldVelocityY * -1;
         if (X > _xSpawn + DistanceX)
         {
             X = _xSpawn + DistanceX;
@@ -39,7 +45,6 @@ public class MovingPlatform : MovingObject
             X = _xSpawn - DistanceX;
             VelocityX *= -1;
         }
-
         if (Y > _ySpawn + DistanceY)
         {
             Y = _ySpawn + DistanceY;
