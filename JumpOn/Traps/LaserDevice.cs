@@ -4,6 +4,7 @@ using JumpOn.Entities.OtherEntities;
 using JumpOn.Interactables;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 using SolidObject = MCR_Engine.ObjectSystem.BaseObjectTypes.SolidObject;
 
 namespace JumpOn.Traps;
@@ -14,45 +15,29 @@ public class LaserDevice : Trap
     private const string LaserDeviceTextureName = "laserDevice", RayTextureName = "laserPart";
     private readonly Ray _ray;
     private readonly Clock _clock;
-    private readonly RGB?[,] _rayPartTexture;
-    private readonly RGB?[,] _deviceTexture;
     private readonly int _onMs, _offMs;
     private int _lastMsChanged;
-    public LaserDevice(int x, int y, int onMs, int offMs, Textures textures, Clock clock) : base(x, y, textures.Get(LaserDeviceTextureName), false)
+    public LaserDevice(int x, int y, int onMs, int offMs, Textures textures, Clock clock) : base(x, y, CreateTexture(textures), false)
     {
-        _ray = new Ray(RayX, RayY, textures.Get(RayTextureName));
-        _ray.ChangeVisibility();
-        _clock = clock;
-        _rayPartTexture = textures.Get(RayTextureName);
-        _deviceTexture = textures.Get(LaserDeviceTextureName);
-        _onMs = onMs;
-        _offMs = offMs;
-        _lastMsChanged = 0;
-    }
-    private LaserDevice(int x, int y, int onMs, int offMs, RGB?[,] deviceTexture, RGB?[,] rayPartTexture, Clock clock) : base(x, y, deviceTexture, false)
-    {
+        _ray = new Ray(RayX, RayY, textures, 1);
         _clock = clock;
         _onMs = onMs;
         _offMs = offMs;
-        _deviceTexture = deviceTexture;
-        _rayPartTexture = rayPartTexture;
-        _ray = new Ray(RayX, RayY, _rayPartTexture);
-        _ray.ChangeVisibility();
         _lastMsChanged = 0;
     }
     protected override double Damage => EntityDamage;
     private int RayX => X + (Width / 2);
     private int RayY => Y + Height;
-    private int RayHeight => _ray.GetDistanceToNextObject(Direction.Down, false, [typeof(SolidObject), typeof(Ladder), typeof(Box), typeof(Scene)]) + 1;
-    public override GameObject? Clone(Objects objects) => new LaserDevice(X, Y, _onMs, _offMs, _deviceTexture, _rayPartTexture, _clock);
+    private int RayHeight => GetDistanceToNextObject(Direction.Down, false, [typeof(SolidObject), typeof(Ladder), typeof(Box), typeof(Scene)]);
+    public override GameObject? Clone(Objects objects) => new LaserDevice(X, Y, _onMs, _offMs, Texture.Manager, _clock);
     protected override void Update()
     {
         ArgumentNullException.ThrowIfNull(Objects);
         if (!Objects.Contains(_ray))
             Objects.Add(_ray);
+        _ray.UpdateTexture(RayHeight);
         if (_lastMsChanged < _clock.PassedMilliSeconds - GetTime())
         {
-            _ray.UpdateTexture(RayHeight);
             _lastMsChanged = _clock.PassedMilliSeconds;
             _ray.ChangeVisibility();
         }
@@ -67,4 +52,5 @@ public class LaserDevice : Trap
         return true;
     }
     private int GetTime() => _ray.Visible ? _onMs : _offMs;
+    private static Texture CreateTexture(Textures textures) => new Texture(LaserDeviceTextureName, textures); 
 }
