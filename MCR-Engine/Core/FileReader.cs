@@ -1,14 +1,17 @@
 ﻿using MCR_Engine.InputSystem;
+using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.Core;
 
-internal static class  FileManager
+internal static class FileReader
 {
-    private const string TexturesFilePath = "Textures";
-    private const string InputFilePath = "Input";
+    private const string TexturesDirectoryPath = "Textures";
+    private const string InputDirectoryPath = "Input";
     public static void LoadTextures(Textures textures)
     {
-        string[] filePaths = Directory.GetFiles(TexturesFilePath);
+        if (!Directory.Exists(TexturesDirectoryPath))
+            throw new DirectoryNotFoundException(TexturesDirectoryPath);
+        string[] filePaths = Directory.GetFiles(TexturesDirectoryPath);
         foreach (string filePath in filePaths)
         {
             textures.AddTexture(Path.GetFileNameWithoutExtension(filePath), ReadTexture(filePath));
@@ -16,7 +19,9 @@ internal static class  FileManager
     }
     public static void LoadKeys(Input input)
     {
-        string[] filePaths = Directory.GetFiles(InputFilePath);
+        if (!Directory.Exists(InputDirectoryPath))
+            throw new DirectoryNotFoundException(InputDirectoryPath);
+        string[] filePaths = Directory.GetFiles(InputDirectoryPath);
         foreach (string filePath in filePaths)
         {
             ReadKeyFile(filePath, input);
@@ -27,14 +32,14 @@ internal static class  FileManager
         string[] lines = Read(filePath);
         string[] parts = lines[0].Split(';');
         if (parts.Length != 2 || !int.TryParse(parts[0], out int width) || !int.TryParse(parts[1], out int height))
-            throw new ArgumentException("Invalid file format");
+            throw new ArgumentException("Invalid texture format");
         RGB?[,] texture = new RGB?[width, height];
         for (int y = 0; y < height; y++)
         {
             int x = 0;
             parts = lines[y+1].Split(";");
             if (parts.Length != width)
-                throw new ArgumentException("Invalid file format");
+                throw new ArgumentException("Invalid texture format");
             foreach (string rgb in parts)
             {
                 string[] rgbValues = rgb.Split(',');
