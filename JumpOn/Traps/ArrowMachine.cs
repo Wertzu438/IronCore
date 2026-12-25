@@ -4,6 +4,7 @@ using JumpOn.Entities.LivingEntities;
 using JumpOn.Entities.OtherEntities;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 using SolidObject = MCR_Engine.ObjectSystem.BaseObjectTypes.SolidObject;
 
 namespace JumpOn.Traps;
@@ -11,30 +12,17 @@ namespace JumpOn.Traps;
 public class ArrowMachine : Trap
 {
     private const double EntityDamage = 1.9, ArrowSpeed = 30;
-    private const string ArrowDeviceTextureName = "arrowDevice", ArrowTextureName = "arrow";
-    private readonly RGB?[,] _arrowTexture; 
-    private readonly RGB?[,] _deviceTexture;
+    private const string TextureName = "arrowDevice";
     private readonly Clock _clock;
     private readonly List<Arrow> _arrows;
     private readonly Direction _direction;
     private readonly double _arrowOffset;
     private int _lastMsShot;
-    public ArrowMachine(int x, int y, Direction direction, double arrowOffset, Textures textures, Clock clock) : base(x, y, GetDeviceTexture(textures, direction), true)
-    {
-        _arrows = [];
-        _direction = direction;
-        _arrowOffset = arrowOffset;
-        _clock = clock;
-        _lastMsShot = 0;
-        _arrowTexture = ShootRight ? textures.Get(ArrowTextureName) : Textures.MirrorLeftRight(textures.Get(ArrowTextureName));
-        _deviceTexture = GetDeviceTexture(textures, direction);
-    }
-    private ArrowMachine(int x, int y, Direction direction, double arrowOffset, RGB?[,] deviceTexture, RGB?[,] arrowTexture, Clock clock) : base(x, y, deviceTexture, true)
+    public ArrowMachine(int x, int y, Direction direction, double arrowOffset, Textures textures, Clock clock) : 
+        base(x, y, GetTexture(textures, direction), true)
     {
         _direction = direction;
         _arrowOffset = arrowOffset;
-        _deviceTexture = deviceTexture;
-        _arrowTexture = arrowTexture;
         _clock = clock;
         _lastMsShot = 0;
         _arrows = [];
@@ -43,16 +31,13 @@ public class ArrowMachine : Trap
     private int ArrowStartX => (ShootRight ? X + Width : X - Width);
     private int ArrowStartY => Y;
     private bool ShootRight => _direction is Direction.Right;
-    public override GameObject? Clone(Objects objects) => new ArrowMachine(X, Y, _direction, _arrowOffset, _deviceTexture, _arrowTexture, _clock);
+    public override GameObject? Clone(Objects objects) => new ArrowMachine(X, Y, _direction, _arrowOffset, Texture.Manager, _clock);
     protected override void Update()
     {
         foreach (Arrow arrow in _arrows)
         {
             if (arrow.Visible && arrow.OnScene() && arrow.GetDistanceToNextObject(_direction, false, [typeof(SolidObject), typeof(DecorationObject), typeof(Box), typeof(Scene)]) > 0)
-            {
-                arrow.SetNewVelocity(_direction, ArrowSpeed);
                 continue;
-            }
             arrow.StopMovingX(); arrow.StopMovingY();
             arrow.ChangeVisibility(false);
         }
@@ -87,11 +72,10 @@ public class ArrowMachine : Trap
             _arrows[i].SetNewVelocity(_direction, ArrowSpeed);
             return;
         }
-        Arrow arrow = new Arrow(ArrowStartX, ArrowStartY, _arrowTexture);
+        Arrow arrow = new Arrow(ArrowStartX, ArrowStartY, Texture.Manager, _direction);
         arrow.ChangeVisibility(true);
         arrow.SetNewVelocity(_direction, ArrowSpeed);
-        Objects.Add(arrow);
-        _arrows.Add(arrow);
+        _arrows.Add((Arrow)Objects.Add(arrow));
     }
-    private static RGB?[,] GetDeviceTexture(Textures textures, Direction direction) => direction is Direction.Right ? textures.Get(ArrowDeviceTextureName) : Textures.MirrorLeftRight(textures.Get(ArrowDeviceTextureName));
+    private static Texture GetTexture(Textures textures, Direction direction) => new Texture(TextureName, textures, mirror: direction == Direction.Left);
 }
