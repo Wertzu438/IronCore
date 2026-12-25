@@ -10,6 +10,7 @@ using MCR_Engine.Core;
 using MCR_Engine.InputSystem;
 using MCR_Engine.Rendering.Output;
 using MCR_Engine.Rendering.UI;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Core;
 
@@ -25,7 +26,6 @@ public class Game
     private readonly CenteredInfoBox _centeredInfoBox;
     private readonly MobileInfoBox _mobileInfoBox;
     private readonly InfoBox[] _otherInfoBoxes;
-    private readonly PathFinding _pathFinding;
     private int _lastUpdatedPerformanceMs;
     private int _lastChangedSideBarVisibilityMs;
     private Interactable[] _interactables;
@@ -52,7 +52,6 @@ public class Game
             (InfoBox)UI.Add(new InfoBox(22, 8, 2, 15, true, () => true, dontFlipX: false)),
         ];
         _player = (Player)_scene.Objects.Add(new Player(0, 0, Textures, Input, _clock));
-        _pathFinding = new PathFinding(_scene);
         _lastUpdatedPerformanceMs = int.MinValue;
         _lastChangedSideBarVisibilityMs = int.MinValue;
         LoadContent(true);

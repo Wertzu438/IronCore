@@ -2,11 +2,6 @@
 using MCR_Engine.Rendering.Output;
 
 namespace MCR_Engine.Core;
-
-public enum PathType
-{
-    Walk, Ladder, Drop
-}
 public class Scene
 {
     private readonly Pixel[,] _pixels;
