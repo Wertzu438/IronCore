@@ -8,6 +8,7 @@ using JumpOn.UI.InfoBoxes;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Core;
 
@@ -34,11 +35,11 @@ public static class SceneLoader
                     int x = int.Parse(line[1]), y = int.Parse(line[2]);
                     GameObject gameObject = (line[0]) switch 
                     {
-                        "SolidObj" => new SolidObject(x, y, int.Parse(line[3]), engine.Textures.Get(line[4]), Enum.Parse<Direction>(line[5]), int.Parse(line[6])),
-                        "Decoration" => new DecorationObject(x, y, int.Parse(line[3]), engine.Textures.Get(line[4]), Enum.Parse<Direction>(line[5]), int.Parse(line[6])),
+                        "SolidObj" => new SolidObject(x, y, int.Parse(line[3]), new Texture(line[4], engine.Textures, Enum.Parse<Direction>(line[5]), int.Parse(line[6]))),
+                        "Decoration" => new DecorationObject(x, y, int.Parse(line[3]), new Texture(line[4], engine.Textures, Enum.Parse<Direction>(line[5]), int.Parse(line[6]))),
                         //INTERACTEBLES
-                        "Ladder" => new Ladder(x, y, engine.Textures, int.Parse(line[3])),
-                        "Bar" => new Bar(x, y, engine.Textures, int.Parse(line[3])),
+                        "Ladder" => new Ladder(x, y, engine.Textures, int.Parse(line[3])*4),
+                        "Bar" => new Bar(x, y, engine.Textures, int.Parse(line[3]) * 3),
                         "Switch" => new Switch(x, y, scene.Objects.Get(scene.Objects.Count - 1), engine.Input, engine.Camera, mobileInfoBox, engine.Textures, clock),
                         //TRAPS
                         "Laser" => new LaserDevice(x, y, int.Parse(line[3]), int.Parse(line[4]), engine.Textures, clock),
@@ -51,16 +52,16 @@ public static class SceneLoader
                         "CheckPoint" => new CheckPoint(x, y, engine.Textures),
                         //ENTITIES
                         "Box" => new Box(x, y, clock, engine.Textures),
-                        "MovingPlatform" => new MovingPlatform(x, y, double.Parse(line[3]), double.Parse(line[4]), int.Parse(line[5]), engine.Textures, int.Parse(line[6])),
+                        "MovingPlatform" => new MovingPlatform(x, y, double.Parse(line[3]), double.Parse(line[4]), int.Parse(line[5]), engine.Textures, int.Parse(line[6])*4),
                         _ => throw new ArgumentException("invalide format"),
                     };
                     scene.Objects.Add(gameObject);
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
                     engine.UpdateRenderAction(ProcessAction.Pause);
                     Console.ResetColor(); Console.Clear();
-                    Console.WriteLine($"Failed to load '{line[0]}', Scene: {sceneName}");
+                    Console.WriteLine($"Failed to load '{line[0]}', Scene: {sceneName};  --> {e}");
                     Thread.Sleep(3000);
                     engine.UpdateRenderAction(ProcessAction.Start);
                 }
