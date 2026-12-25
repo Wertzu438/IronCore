@@ -26,7 +26,8 @@ public class Medkit : Collectable
         Collected = collected;
         ChangeVisibility(!Collected);
     }
-    public override void Update()
+
+    public override void TickUpdate()
     {
         bool interacting = IsPlayerTouching(out Player? player) && !Collected;
         UpdateInfoBox(interacting);

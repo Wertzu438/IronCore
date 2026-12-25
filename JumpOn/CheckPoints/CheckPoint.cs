@@ -29,9 +29,9 @@ public class CheckPoint : Collectable
     public override bool IsCollected
     {
         get => base.IsCollected;
-        set => Collected |= value;
+        protected set => Collected |= value;
     }
-    public override void Update()
+    public override void TickUpdate()
     {
         if (!IsPlayerTouching(out Player? player))
             return;

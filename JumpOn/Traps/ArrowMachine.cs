@@ -32,7 +32,7 @@ public class ArrowMachine : Trap
     private int ArrowStartY => Y;
     private bool ShootRight => _direction is Direction.Right;
     public override GameObject? Clone(Objects objects) => new ArrowMachine(X, Y, _direction, _arrowOffset, Texture.Manager, _clock);
-    protected override void Update()
+    public override void TickUpdate()
     {
         foreach (Arrow arrow in _arrows)
         {
@@ -46,7 +46,7 @@ public class ArrowMachine : Trap
             _lastMsShot = _clock.PassedMilliSeconds;
             ShootArrow();
         }
-        base.Update();
+        base.TickUpdate();
     }
     protected override bool IsSomeoneInTrap(out Entity? entity)
     {

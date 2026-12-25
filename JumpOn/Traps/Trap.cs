@@ -14,9 +14,10 @@ public abstract class Trap : NonSolidObject
         _criticalDamage = criticalDamage;
     }
     protected abstract double Damage { get; }
-    protected virtual void Update()
+    public override void TickUpdate()
     {
         GiveEntityDamage();
+        base.TickUpdate();
     }
     protected abstract bool IsSomeoneInTrap(out Entity? entity);
     private void GiveEntityDamage()
@@ -25,10 +26,4 @@ public abstract class Trap : NonSolidObject
             return;
         entity!.Damage(Damage, _criticalDamage, true);
     }
-    public static void Update(Trap[] traps)
-    {
-        foreach (Trap trap in traps)
-            trap.Update();
-    }
-    public static Trap[] LoadTraps(Objects objects) => objects.GetAllObjectsOfType<Trap>();
 }

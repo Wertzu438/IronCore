@@ -30,7 +30,7 @@ public class LaserDevice : Trap
     private int RayY => Y + Height;
     private int RayHeight => GetDistanceToNextObject(Direction.Down, false, [typeof(SolidObject), typeof(Ladder), typeof(Box), typeof(Scene)]);
     public override GameObject? Clone(Objects objects) => new LaserDevice(X, Y, _onMs, _offMs, Texture.Manager, _clock);
-    protected override void Update()
+    public override void TickUpdate()
     {
         ArgumentNullException.ThrowIfNull(Objects);
         if (!Objects.Contains(_ray))
@@ -41,7 +41,7 @@ public class LaserDevice : Trap
             _lastMsChanged = _clock.PassedMilliSeconds;
             _ray.ChangeVisibility();
         }
-        base.Update();
+        base.TickUpdate();
     }
     protected override bool IsSomeoneInTrap(out Entity? entity)
     {

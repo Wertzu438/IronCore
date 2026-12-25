@@ -14,7 +14,8 @@ public class GameKey : Collectable
         Collected = collected;
         ChangeVisibility(!Collected);
     }
-    public override void Update()
+
+    public override void TickUpdate()
     {
         if (IsPlayerTouching(out _) && !Collected)
         {

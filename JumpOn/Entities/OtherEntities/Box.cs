@@ -45,6 +45,16 @@ public class Box : Entity
     {
         bool isBox = false;
         double objectVelocityX = 0d;
+        if (GetFallDamage(out _))
+        {
+            Damage(DamagePerFall, true, false);
+            Texture.Change(BoxDamagedName);
+        }
+        if (!Alive)
+        {
+            Objects?.Remove(this);
+            return;
+        }
         foreach (Direction direction in CheckDirections)
         {
             int distance = GetDistanceToNextObject(direction, true, [typeof(MovingObject)]);
@@ -61,18 +71,6 @@ public class Box : Entity
         if (Math.Abs(objectVelocityX) > Math.Abs(VelocityX))
             VelocityX = objectVelocityX * (!isBox ? 0.6 : 1);
         base.TickUpdate();
-    }
-    public override void Update()
-    {
-        if (GetFallDamage(out _))
-        {
-            Damage(DamagePerFall, true, false);
-            Texture.Change(BoxDamagedName);
-        }
-        if (!Alive)
-        {
-            Objects.Remove(this);
-        }
     }
     private static Texture GetTexture(Textures textures) => new Texture(BoxUndamagedName, textures);
 }

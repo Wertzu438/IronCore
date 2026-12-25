@@ -17,10 +17,10 @@ public class Player : LivingEntity
     private static readonly string[] WalkingTextureName = ["playerWalk_1", "playerWalk_2"];
     private static readonly string[] ClimbingTextureName = ["playerLadder_1", "playerLadder_2"];
     private static readonly string[] HangingTextureName = ["playerBar_1", "playerBar_2"];
-    private (int LastCoordinateChanged, int Index) _textureInfo;
     private readonly Key[] _movementKeys;
-    private PlayerData _data;
+    private (int LastCoordinateChanged, int Index) _textureInfo;
     private PlayerAction _action;
+    private PlayerData _data;
     public Player(int x, int y, Textures textures, Input input, Clock clock) : base(x, y, 5, clock, new Texture("playerStand", textures))
     {
         _movementKeys = [input.Get("A"), input.Get("D"), input.Get("Space"), input.Get("W"), input.Get("S")];
@@ -33,7 +33,7 @@ public class Player : LivingEntity
     protected override double ClimbingSpeed => 20;
     protected override double HangingSpeed => 20;
     protected override bool IsInteractingWithInteractable => (_action is PlayerAction.Climb or PlayerAction.Hang);
-    public override void Update()
+    public override void TickUpdate()
     {
         if (!Alive)
         {
@@ -49,6 +49,9 @@ public class Player : LivingEntity
             SetNewVelocity(Direction.Up, 100);
         (string name, bool mirror) = GetNewTextureInfo();
         Texture.Change(name, mirror: mirror);
+        if (!OnScene(Direction.Right)) 
+            SetBackInScene();
+        base.TickUpdate();
     }
     public override bool Damage(double damage, bool critical, bool flash)
     {
@@ -123,6 +126,15 @@ public class Player : LivingEntity
         if (_action is PlayerAction.Hang)
             return (HangingTextureName[SetTextureIndex(HangingTextureName.Length, X)], false);
         throw new NotImplementedException();
+    }
+    private void SetBackInScene()
+    {
+        if (X < 0)
+        {
+            X = 0;
+        }
+        else X -= 2;
+        StopMovingX();
     }
     private int SetTextureIndex(int textureCount, int coordinate)
     {

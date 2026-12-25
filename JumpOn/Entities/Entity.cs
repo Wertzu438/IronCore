@@ -31,7 +31,6 @@ public abstract class Entity : GravityObject
     public bool Alive => _currentHealth > 0;
     public double Health => Alive ? _currentHealth : 0;
     protected virtual bool ResetFallDamage => IsFloorBeneath();
-    public abstract void Update();
     public virtual bool Damage(double damage, bool critical, bool flash)
     {
         bool getDamage = _lastDamageTimeMs + DamageTickOffsetMs < Clock.PassedMilliSeconds;
@@ -82,23 +81,6 @@ public abstract class Entity : GravityObject
         if (Engine.Contains(direction, [Direction.None, Direction.Left, Direction.Right]))
             throw new ArgumentException("Invalid direction");
         SetNewVelocity(direction, speed);
-    }
-    public static void Update(Entity[] entities, Scene scene)
-    {
-        foreach (Entity entity in entities)
-        {
-            entity.Update();
-            if (entity is LivingEntity livingEntity)
-                livingEntity.SetInteractable(null);
-            if (entity.OnScene(Direction.Right)) 
-                continue;
-            if (entity.X < 0)
-            {
-                entity.X = 0;
-            }
-            else entity.X = scene.Width - entity.Width;
-            entity.StopMovingX();
-        }
     }
     public static Entity[] LoadEntities(Objects objects) => objects.GetAllObjectsOfType<Entity>();
 }

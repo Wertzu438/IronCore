@@ -1,6 +1,7 @@
 ﻿using JumpOn.Entities.OtherEntities;
 using JumpOn.Interactables;
 using MCR_Engine.Core;
+using MCR_Engine.ObjectSystem;
 using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Entities.LivingEntities;
@@ -20,7 +21,15 @@ public abstract class LivingEntity : Entity
     protected override bool ResetFallDamage => base.ResetFallDamage || OnLadder || OnBar;
     private bool OnBar => _currentInteractable is Bar;
     private bool OnLadder => _currentInteractable is Ladder;
-    public abstract override void Update();
+    public override void TickUpdate()
+    {
+        if (IsBordersCollision(out GameObject? obj, [typeof(Interactable)]) && ((Interactable)obj).IsLivingEntityInteracting(this))
+        {
+            SetInteractable((Interactable)obj);
+        }
+        else SetInteractable(null);
+        base.TickUpdate();
+    }
     public void SetInteractable(Interactable? interactable) => _currentInteractable = interactable;
     protected override bool GetFallDamage(out double fallDamage) => base.GetFallDamage(out fallDamage) && !OnBar;
     protected override bool IsFloorBeneath() => base.IsFloorBeneath() || Ladder.IsEntityOnTopOfLadder(this) || GetDistanceToNextObject(Direction.Down, false, [typeof(MovingPlatform)]) == 0;
