@@ -42,7 +42,7 @@ public class Scene
                 {
                     rgb = gameObject.GetColor(x - gameObject.X, y - gameObject.Y);
                 }
-                rgb ??= _backgroundTexture[(x + (int)(_backgroundAdd += deltaTime / 20000)) % backgroundWidth, y % backgroundHeight];
+                rgb ??= _backgroundTexture[(x + (int)(_backgroundAdd += deltaTime / 40000)) % backgroundWidth, y % backgroundHeight];
                 _pixels[x, y].SetNewRGB((RGB)rgb);
             }
         }
