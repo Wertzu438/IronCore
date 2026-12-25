@@ -1,19 +1,21 @@
 ﻿using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Traps;
 
 public class Ray : NonSolidObject
 {
-    private readonly RGB?[,] _baseTexture;
-    public Ray(int x, int y, RGB?[,] baseTexture) : base(x, y, 1, baseTexture, Direction.Down)
-    {
-        _baseTexture = baseTexture;
-    }
+    private const string TextureName = "laserPart";
+    public Ray(int x, int y, Textures textures, int rayHeight) : base(x, y, 1, CreateTexture(textures, rayHeight), false)
+    { }
     public override GameObject? Clone(Objects objects) => null;
-    public void UpdateTexture(int height)
+    public void UpdateTexture(int newHeight)
     {
-        SetNewTexture(Textures.CreateExpansion(_baseTexture, Direction.Down, height));
+        if (newHeight == Texture.Height)
+            return;
+        Texture.Change(TextureName, height: newHeight);
     }
+    private static Texture CreateTexture(Textures textures, int rayHeight) => new Texture(TextureName, textures, height: rayHeight);
 }
