@@ -5,32 +5,18 @@ namespace MCR_Engine.ObjectSystem.BaseObjectTypes;
 
 public abstract class GravityObject : MovingObject
 {
-    private const double DefaultDeceleration = 90;
-    private const double DefaultGravity = 340, MaxGravity = 150;
+    private const double DefaultDeceleration = 90, DefaultGravity = 340, MaxGravity = 150;
+    private double _beforeReductionVelocityX, _beforeReductionVelocityY;
+    private double _objBeneathVelocityX, _objBeneathVelocityY;
     private MovingObject? _objectBeneath;
-    private double _objBeneathVelocityX;
-    private double _objBeneathVelocityY;
     protected GravityObject(int x, int y, int layer, Texture texture) : base(x, y, layer, true, texture)
     {
         _objectBeneath = null;   
         _objBeneathVelocityX = _objBeneathVelocityY = 0;
+        _beforeReductionVelocityX = _beforeReductionVelocityY = 0;
     }
-    protected virtual double CombinedVelocityX => VelocityX + (_objectBeneath is null ? _objBeneathVelocityX  : _objectBeneath.GetVelocity().X);
-    protected virtual double CombinedVelocityY => VelocityY + (_objectBeneath is null ? _objBeneathVelocityY : _objectBeneath.GetVelocity().Y);
-    protected int MovingObjectsBeneath
-    {
-        get
-        {
-            int amount = 0;
-            GravityObject? a = _objectBeneath as GravityObject;
-            while (a != null)
-            {
-                amount++;
-                a = (GravityObject?)a._objectBeneath;
-            }
-            return amount;
-        }
-    }
+    private double CombinedVelocityX => _beforeReductionVelocityX + (_objectBeneath is null ? _objBeneathVelocityX : _objectBeneath.GetVelocity().X);
+    private double CombinedVelocityY => _beforeReductionVelocityY + (_objectBeneath is null ? _objBeneathVelocityY : _objectBeneath.GetVelocity().Y);
     protected bool PauseGravity { get; set; }
     public override void TickUpdate()
     {
@@ -47,8 +33,10 @@ public abstract class GravityObject : MovingObject
         }
         else _objectBeneath = null;
         MoveAndCheckForCollision(CombinedVelocityX, CombinedVelocityY);
-        (VelocityX, VelocityY) = ApplyDeceleration(VelocityX, VelocityY);
+        _beforeReductionVelocityX = VelocityX; 
+        _beforeReductionVelocityY = VelocityY;
         (_objBeneathVelocityX, _objBeneathVelocityY) = ApplyDeceleration(_objBeneathVelocityX, _objBeneathVelocityY);
+        (VelocityX, VelocityY) = ApplyDeceleration(VelocityX, VelocityY);
     }
     public override (double X, double Y) GetVelocity() => (CombinedVelocityX, CombinedVelocityY);
     protected virtual bool IsFloorBeneath() => GetDistanceToNextObject(Direction.Down, true) is 0;
