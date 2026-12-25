@@ -28,14 +28,13 @@ public class LaserDevice : Trap
     protected override double Damage => EntityDamage;
     private int RayX => X + (Width / 2);
     private int RayY => Y + Height;
-    private int RayHeight => GetDistanceToNextObject(Direction.Down, false, [typeof(SolidObject), typeof(Ladder), typeof(Box), typeof(Scene)]);
     public override GameObject? Clone(Objects objects) => new LaserDevice(X, Y, _onMs, _offMs, Texture.Manager, _clock);
     public override void TickUpdate()
     {
         ArgumentNullException.ThrowIfNull(Objects);
         if (!Objects.Contains(_ray))
             Objects.Add(_ray);
-        _ray.UpdateTexture(RayHeight);
+        _ray.UpdateTexture();
         if (_lastMsChanged < _clock.PassedMilliSeconds - GetTime())
         {
             _lastMsChanged = _clock.PassedMilliSeconds;
