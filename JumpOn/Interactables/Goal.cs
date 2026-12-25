@@ -36,9 +36,9 @@ public class Goal : Interactable
     private bool CollectedAllKeys => Collectable.AreAllCollected(Keys);
     private GameKey[] Keys => _keys ?? throw new NullReferenceException("Keys cannot be null.");
     public override GameObject? Clone(Objects objects) => new Goal(X, Y, Texture, _interactingKey, _infoBox);
-    protected override bool IsObjectInteracting(GameObject gameObject)
+    public override bool IsLivingEntityInteracting(LivingEntity entity)
     {
-        bool playerInteracting = base.IsObjectInteracting(gameObject) && gameObject is Player;
+        bool playerInteracting = base.IsLivingEntityInteracting(entity) && entity is Player;
         UpdateInfoBox(playerInteracting);
         if (!(playerInteracting && _interactingKey.Pressed && CollectedAllKeys))
             return false;

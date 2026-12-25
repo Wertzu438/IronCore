@@ -41,9 +41,9 @@ public class Switch : Interactable
         _pulled = false;
     }
     public override GameObject? Clone(Objects objects) => new Switch(X, Y, Texture, objects.Get(objects.Count - 1), _interactingKey, _camera, _infoBox, _clock);
-    protected override bool IsObjectInteracting(GameObject gameObject)
+    public override bool IsLivingEntityInteracting(LivingEntity entity)
     {
-        bool playerInteracting = base.IsObjectInteracting(gameObject) && gameObject is Player;
+        bool playerInteracting = base.IsLivingEntityInteracting(entity) && entity is Player;
         UpdateInfoBox(playerInteracting);
         if (!playerInteracting || !_interactingKey.Pressed || _lastMsPulled + WaitingIntervalMs > _clock.PassedMilliSeconds)
             return false;

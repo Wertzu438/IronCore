@@ -16,7 +16,6 @@ public class Ladder : Interactable
     private Ladder(int x, int y, Texture texture) : base(x, y, texture, false)
     { }
     public override GameObject? Clone(Objects objects) => new Ladder(X, Y, Texture);
-    protected override bool IsObjectInteracting(GameObject gameObject) => gameObject is Entity && base.IsObjectInteracting(gameObject);
     public void CenterEntity(Entity entity)
     {
         int offset = (Width - entity.Width) / 2;
