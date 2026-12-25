@@ -16,12 +16,14 @@ public class Goal : Interactable
     private const string KeyName = "E", OpenTextureName = "goalOpen", CloseTextureName = "goalClosed";
     private readonly Key _interactingKey;
     private readonly MobileInfoBox _infoBox;
+    private bool _interactedLastTick;
     private GameKey[]? _keys;
     private bool _open;
     public Goal(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures), true)
     {
         _interactingKey = input.Get(KeyName);
         _infoBox = infoBox;
+        _interactedLastTick = false;
         _open = false;
     }
     private Goal(int x, int y, Texture texture, Key interactingKey, MobileInfoBox infoBox) : base(x, y, texture, true)
@@ -31,15 +33,20 @@ public class Goal : Interactable
         _open = false;
     }
     public int KeysAmount => Keys.Length;
-    public bool EndGame => _open;
+    public bool FinishedLevel => _open;
     public int CollectedKeysAmount => Collectable.CollectedAmount(Keys);
     private bool CollectedAllKeys => Collectable.AreAllCollected(Keys);
     private GameKey[] Keys => _keys ?? throw new NullReferenceException("Keys cannot be null.");
+    public override void TickUpdate()
+    {
+        UpdateInfoBox(_interactedLastTick);
+        base.TickUpdate();
+        _interactedLastTick = false;
+    }
     public override GameObject? Clone(Objects objects) => new Goal(X, Y, Texture, _interactingKey, _infoBox);
     public override bool IsLivingEntityInteracting(LivingEntity entity)
     {
-        bool playerInteracting = base.IsLivingEntityInteracting(entity) && entity is Player;
-        UpdateInfoBox(playerInteracting);
+        bool playerInteracting = _interactedLastTick = base.IsLivingEntityInteracting(entity) && entity is Player;
         if (!(playerInteracting && _interactingKey.Pressed && CollectedAllKeys))
             return false;
         _open = true;
