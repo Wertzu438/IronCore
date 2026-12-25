@@ -4,6 +4,7 @@ using MCR_Engine.InputSystem;
 using MCR_Engine.Menus;
 using MCR_Engine.Rendering.Output;
 using MCR_Engine.Rendering.UI;
+using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.Core;
 
@@ -13,11 +14,11 @@ public class Engine
     public Engine()
     {
         Input = new Input();
-        FileManager.LoadKeys(Input);
+        FileReader.LoadKeys(Input);
         _renderer = new Renderer(Input);
         Textures = new Textures();
         Menus = new MenuManager();
-        FileManager.LoadTextures(Textures);
+        FileReader.LoadTextures(Textures);
     }
     public static bool TerminalInForeground => IsTerminalInForeground();
     public int FramesPerSecond => _renderer.FramesPerSecond;
@@ -55,7 +56,7 @@ public class Engine
     public static bool Contains<T>(T searchedType, T[] types) => types.Contains(searchedType);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId( IntPtr hWnd, out uint processId);
-    static bool IsTerminalInForeground()
+    private static bool IsTerminalInForeground()
     {
         GetWindowThreadProcessId(GetForegroundWindow(), out uint pid);
         return Process.GetProcessById((int)pid).ProcessName.Equals("WindowsTerminal");
