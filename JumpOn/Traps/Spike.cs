@@ -2,6 +2,7 @@
 using JumpOn.Entities.LivingEntities;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
+using MCR_Engine.TextureSystem;
 
 namespace JumpOn.Traps;
 
@@ -9,26 +10,17 @@ public class Spike : Trap
 {
     private const double EntityDamage = 2.2;
     private const string TextureName = "spike";
-    private readonly RGB?[,] _baseTexture;
-    private readonly int _amount;
-    public Spike(int x, int y, Textures textures, int partsCount) : base(x, y, textures.Get(TextureName), false)
+    public Spike(int x, int y, Textures textures, int partsCount) : 
+        base(x, y, new Texture(TextureName, textures, textures.GetTextureWidth(TextureName) * partsCount), false)
     {
         if (partsCount <= 0)
             throw new ArgumentException("partsCount <= 0");
-        _baseTexture = textures.Get(TextureName);
-        _amount = partsCount;
-        SetNewTexture(CreateTexture());
     }
-    private Spike(int x, int y, RGB?[,] baseTexture, int partsCount) : base(x, y, baseTexture, false)
+    private Spike(int x, int y, Texture texture) : base(x, y, texture, false)
     {
-        if (partsCount <= 0)
-            throw new ArgumentException("partsCount <= 0");
-        _baseTexture = baseTexture;
-        _amount = partsCount;
-        SetNewTexture(CreateTexture());
     }
     protected override double Damage => EntityDamage;
-    public override GameObject? Clone(Objects objects) => new Spike(X, Y, _baseTexture, _amount);
+    public override GameObject? Clone(Objects objects) => new Spike(X, Y, Texture);
     protected override bool IsSomeoneInTrap(out Entity? entity)
     {
         entity = null;
@@ -37,5 +29,4 @@ public class Spike : Trap
         else return false;
         return true;
     }
-    private RGB?[,] CreateTexture() => Textures.CreateExpansion(_baseTexture, Direction.Right, _amount);
 }
