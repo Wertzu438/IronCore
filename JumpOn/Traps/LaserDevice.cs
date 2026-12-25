@@ -23,7 +23,7 @@ public class LaserDevice : Trap
         _clock = clock;
         _onMs = onMs;
         _offMs = offMs;
-        _lastMsChanged = 0;
+        _lastMsChanged = clock.PassedMilliSeconds + 2;
     }
     protected override double Damage => EntityDamage;
     private int RayX => X + (Width / 2);
