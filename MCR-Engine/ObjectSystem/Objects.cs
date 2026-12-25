@@ -65,7 +65,7 @@ public class Objects : IEnumerable<GameObject>
         for (int currentLayer = GameObject.MaxLayer - 1; currentLayer >= GameObject.MinLayer; currentLayer--)
         {
             GameObject? obj = _map[currentLayer][x, y];
-            if (obj is null || (searchFor != null && !searchFor.Any(t => t.IsAssignableFrom(obj.GetType()))) || (onlyWithCollision && !obj.IsCollidable))
+            if (obj is null || (searchFor != null && !searchFor.Any(t => t.IsInstanceOfType(obj))) || (onlyWithCollision && !obj.IsCollidable))
                 continue;
             return _map[currentLayer][x, y];
         }
@@ -89,7 +89,7 @@ public class Objects : IEnumerable<GameObject>
         collidedGameObject = null;
         foreach (var currentGameObject in _objects)
         {
-            if (searchFor is not null && !searchFor.Contains(currentGameObject.GetType()))
+            if (searchFor is not null && !searchFor.Any(t => t.IsInstanceOfType(currentGameObject)))
                 continue;
             if (currentGameObject == searchingGameObject)
                 continue;
@@ -202,7 +202,11 @@ public class Objects : IEnumerable<GameObject>
             for (int x = 0; x < sW; x++)
                 _map[layer][x, y] = null;
     }
-    private void UpdateObjects() => _objects.ForEach(g => g.TickUpdate());
+    private void UpdateObjects()
+    {
+        for (int i = 0; i < _objects.Count; i++)
+            _objects[i].TickUpdate();
+    }
     private static bool ObjectsOverlap(GameObject s1, GameObject s2)
     {
         for (int y = 0; y < s1.Height; y++)
