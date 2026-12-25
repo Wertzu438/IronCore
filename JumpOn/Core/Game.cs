@@ -28,10 +28,6 @@ public class Game
     private readonly InfoBox[] _otherInfoBoxes;
     private int _lastUpdatedPerformanceMs;
     private int _lastChangedSideBarVisibilityMs;
-    private Interactable[] _interactables;
-    private Trap[] _traps;
-    private Collectable[] _collectables;
-    private Entity[] _entities;
     private CheckPointManager _checkPoints;
     private Goal _goal;
     public Game(Engine engine, Account account, int level)
@@ -71,11 +67,6 @@ public class Game
             float deltaTime = (float)stopwatch.ElapsedTicks / Stopwatch.Frequency;
             _clock.Update(deltaTime);
             stopwatch.Restart();
-            Trap.Update(_traps);
-            Interactable.Update(_interactables, _entities);
-            Collectable.Update(_collectables);
-            if (!Camera.CinematicCamera)
-                Entity.Update(_entities, _scene);
             _scene.Update(deltaTime);
             UpdateSideBar();
             bool respawnPressed = Input.Get(RespawnKeyName).Pressed;
@@ -131,10 +122,6 @@ public class Game
     {
         UI.Clear(typeof(InfoIndicator));
         _mobileInfoBox.Visible = false;
-        _interactables = Interactable.LoadInteractables(_scene.Objects);
-        _collectables = Collectable.LoadCollectables(_scene.Objects);
-        _traps = Trap.LoadTraps(_scene.Objects);
-        _entities = Entity.LoadEntities(_scene.Objects);
         _goal = Goal.LoadGoal(_scene.Objects, UI);
         if (firstLoad)
         {
