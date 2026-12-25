@@ -32,6 +32,8 @@ public class InfoBox : UIElement
     {
         if (width < 0 || height < 0)
             throw new ArgumentException("Width and height must be positive");
+        if (width == Width && height == Height)
+            return;
         Buffer = CreateBuffer(width, height);
     }
     public void UpdateContent(string[][] content) => _content = content;

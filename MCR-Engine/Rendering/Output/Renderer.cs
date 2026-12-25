@@ -13,10 +13,10 @@ internal class Renderer : ProcessBase
     private readonly StreamWriter _writer;
     private readonly Stopwatch _stopwatch;
     private readonly Thread _thread;
-    private Pixel[,]? _pairs;
     private RGB _currentForegroundColor;
     private RGB _currentBackgroundColor;
     private float _lastDeltaTime;
+    private Pixel[,]? _pairs;
     public Renderer(Input input)
     {
         Camera = new Camera(this, input);

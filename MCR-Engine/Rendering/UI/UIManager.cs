@@ -15,7 +15,6 @@ public class UIManager
         _output = new UIPixel[Console.WindowWidth, Console.WindowHeight];
         LastXOffset = LastYOffset = 0;
     }
-    public int Count => _elements.Count;
     public bool HideUI { get; set; }
     internal int UIMapWidth => _output.GetLength(0);
     internal int UIMapHeight => _output.GetLength(1);
@@ -23,41 +22,52 @@ public class UIManager
     internal int LastYOffset { get; private set; }
     public UIElement Add(UIElement uiElement)
     {
-        _elements.Add(uiElement);
+        lock (_elements)
+        {
+            _elements.Add(uiElement);
+        }
         uiElement.SetUIManager(this);
         return uiElement;
     }
     public void Clear(Type? type = null)
     {
-        if (type == null)
+        lock (_elements)
         {
-            _elements.Clear();
+            if (type == null)
+            {
+                _elements.Clear();
+            }
+            else if (type == typeof(InfoBox))
+            {
+                _elements = _elements.Where(e => e is not InfoBox).ToList();
+            }
+            else if (type == typeof(InfoIndicator))
+            {
+                _elements = _elements.Where(e => e is not InfoIndicator).ToList();
+            }
+            else throw new ArgumentException("Invalid type");
         }
-        else if (type == typeof(InfoBox))
-        {
-            _elements = _elements.Where(e => e is not InfoBox).ToList();
-        }
-        else if (type == typeof(InfoIndicator))
-        {
-            _elements = _elements.Where(e => e is not InfoIndicator).ToList();
-        }
-        else throw new ArgumentException("Invalid type");
     }
-    public UIPixel? GetUIPixelOutput(int x, int y) => !OnOutput(x, y) ? null : _output[x, y];
+    public UIPixel? GetUIPixelOutput(int x, int y) => OnOutput(x, y) ? _output[x, y] : throw new ArgumentException($"UI-Pixel not found --> X: {x}; Y: {y}");
     internal void UpdateMap()
     {
-        LastXOffset = _render.Camera.XOffset; LastYOffset = _render.Camera.YOffset;
-        ClearUIPairs();
-        if (HideUI)
-            return;
-        foreach (UIElement element in _elements)
+        lock (_elements)
         {
-            element.Update();
-            if (!(OnOutput(element.X, element.Y) && OnOutput(element.X + element.Width - 1, element.Y + element.Height - 1) && element.Visible))
-                continue;
-            if (OverlapWithUIElements(element.X, element.Y) || OverlapWithUIElements(element.X+element.Width-1, element.Y+element.Height-1))
-                continue;
-            AddElementToOutput(element);
+            LastXOffset = _render.Camera.XOffset; LastYOffset = _render.Camera.YOffset;
+            ClearUIPairs();
+            if (HideUI)
+                return;
+            foreach (UIElement element in _elements)
+            {
+                element.Update();
+                if (!element.Visible)
+                    continue;
+                if (!(OnOutput(element.X, element.Y) && OnOutput(element.X + element.Width - 1, element.Y + element.Height - 1)))
+                    continue;
+                if (OverlapWithUIElements(element.X, element.Y) || OverlapWithUIElements(element.X+element.Width-1, element.Y+element.Height-1))
+                    continue;
+                AddElementToOutput(element);
+            }
         }
     }
     private void AddElementToOutput(UIElement element)
