@@ -15,28 +15,6 @@ public class Box : Entity
     {
         _xSpawn = x; _ySpawn = y;
     }
-    protected override double CombinedVelocityX
-    {
-        get
-        {
-            double a = base.CombinedVelocityX;
-            int objBeneath = MovingObjectsBeneath;
-            if (objBeneath != 1 || a == 0)
-                return a;
-            return a + (a > 0 ? 90 * Objects.DeltaTime : 90 * Objects.DeltaTime * -1);
-        }
-    }
-    protected override double CombinedVelocityY
-    {
-        get
-        {
-            double a = base.CombinedVelocityY;
-            int objBeneath = MovingObjectsBeneath;
-            if (objBeneath != 1 || a == 0)
-                return a;
-            return a + (a > 0 ? 90 * Objects.DeltaTime : 90 * Objects.DeltaTime * -1);
-        }
-    }
     protected override bool StopOnCollisionX => false;
     protected override bool StopOnCollisionY => false;
     private static double DamagePerFall => DefaultMaxHealth / 2; 
