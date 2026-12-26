@@ -11,3 +11,5 @@ obj/
 
 ## macOS
 .DS_Store
+IronCore.sln.DotSettings.user
+*.user
