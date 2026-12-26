@@ -37,7 +37,8 @@ public class Player : LivingEntity
     {
         if (!Alive)
         {
-            Texture.Change("DeadEntity");
+            Texture.Change("deadEntity");
+            StopMovingX(); StopMovingY();
             PauseGravity = false;
             return;
         }

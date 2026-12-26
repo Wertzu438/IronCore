@@ -82,5 +82,4 @@ public abstract class Entity : GravityObject
             throw new ArgumentException("Invalid direction");
         SetNewVelocity(direction, speed);
     }
-    public static Entity[] LoadEntities(Objects objects) => objects.GetAllObjectsOfType<Entity>();
 }
