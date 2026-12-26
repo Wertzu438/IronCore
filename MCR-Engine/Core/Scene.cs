@@ -1,5 +1,6 @@
 ﻿using MCR_Engine.ObjectSystem;
 using MCR_Engine.Rendering.Output;
+using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.Core;
 public class Scene
@@ -8,12 +9,12 @@ public class Scene
     private readonly RGB[,] _backgroundTexture;
     private readonly Camera _camera;
     private double _backgroundScroll;
-    public Scene(Camera camera, int width, int height, RGB[,] backgroundTexture)
+    public Scene(Camera camera, int width, int height, TextureManager manager, string backgroundName)
     {
-        if (height % 2 != 0)
-            throw new ArgumentException("Height must be dividable by 2.");
+        if (width <= 0 || height <= 0)
+            throw new ArgumentException("Width and Height must be positive");
+        _backgroundTexture = manager.GetNonNullableBaseTexture(backgroundName);
         _camera = camera;
-        _backgroundTexture = backgroundTexture;
         _pixels = Create(width, height);
         Objects = new Objects(this);
         _backgroundScroll = 0;
