@@ -7,14 +7,14 @@ internal static class FileReader
 {
     private const string TexturesDirectoryPath = "Textures";
     private const string InputDirectoryPath = "Input";
-    public static void LoadTextures(Textures textures)
+    public static void LoadTextures(TextureManager textureManager)
     {
         if (!Directory.Exists(TexturesDirectoryPath))
             throw new DirectoryNotFoundException(TexturesDirectoryPath);
         string[] filePaths = Directory.GetFiles(TexturesDirectoryPath);
         foreach (string filePath in filePaths)
         {
-            textures.AddTexture(Path.GetFileNameWithoutExtension(filePath), ReadTexture(filePath));
+            textureManager.AddBaseTexture(Path.GetFileNameWithoutExtension(filePath), ReadTexture(filePath));
         }
     }
     public static void LoadKeys(Input input)
