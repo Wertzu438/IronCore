@@ -62,7 +62,7 @@ public abstract class LivingEntity : Entity
         if (!OnBar)
             return false;
         StopMovingY();
-        Y = ((Bar)_currentInteractable!).HangOnIt();
+        ((Bar)_currentInteractable!).HangOnIt(this);
         if (Engine.Contains(direction, [Direction.None, Direction.Up]))
             return true;
         if (direction is Direction.Down)
