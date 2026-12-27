@@ -18,7 +18,7 @@ public class ArrowMachine : Trap
     private readonly Direction _direction;
     private readonly double _arrowOffset;
     private int _lastMsShot;
-    public ArrowMachine(int x, int y, Direction direction, double arrowOffset, Textures textures, Clock clock) : 
+    public ArrowMachine(int x, int y, Direction direction, double arrowOffset, TextureManager textures, Clock clock) : 
         base(x, y, GetTexture(textures, direction), true)
     {
         _direction = direction;
@@ -77,5 +77,5 @@ public class ArrowMachine : Trap
         arrow.SetNewVelocity(_direction, ArrowSpeed);
         _arrows.Add((Arrow)Objects.Add(arrow));
     }
-    private static Texture GetTexture(Textures textures, Direction direction) => new Texture(TextureName, textures, mirror: direction == Direction.Left);
+    private static Texture GetTexture(TextureManager textures, Direction direction) => new Texture(TextureName, textures, mirror: direction == Direction.Left);
 }

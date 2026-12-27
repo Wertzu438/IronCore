@@ -14,7 +14,7 @@ public class Medkit : Collectable
     private const double HealAmount = 2;
     private readonly Key _interactingKey;
     private readonly MobileInfoBox _infoBox;
-    public Medkit(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures))
+    public Medkit(int x, int y, TextureManager textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures))
     {
         _interactingKey = input.Get(KeyName);
         _infoBox = infoBox;
@@ -47,5 +47,5 @@ public class Medkit : Collectable
             _infoBox.UsedBy = null;
         }
     }
-    private static Texture GetTexture(Textures texture) => new Texture(TextureName, texture);
+    private static Texture GetTexture(TextureManager textures) => new Texture(TextureName, textures);
 }

@@ -16,14 +16,14 @@ public class Engine
         Input = new Input();
         FileReader.LoadKeys(Input);
         _renderer = new Renderer(Input);
-        Textures = new Textures();
+        TextureManager = new TextureManager();
         Menus = new MenuManager();
-        FileReader.LoadTextures(Textures);
+        FileReader.LoadTextures(TextureManager);
     }
     public UIManager UI => _renderer.UI;
     public Camera Camera => _renderer.Camera;
     public Input Input { get; }
-    public Textures Textures { get; }
+    public TextureManager TextureManager { get; }
     public MenuManager Menus { get; }
     public int FramesPerSecond => _renderer.FramesPerSecond;
     public static bool TerminalInForeground => IsTerminalInForeground();

@@ -11,7 +11,7 @@ public class CheckPoint : Collectable
 {
     private const string ActiveTextureName = "checkPoint_2", InactiveTextureName = "checkPoint_1";
     private CheckPointManager? _checkPoints;
-    public CheckPoint(int x, int y, Textures textures) : base(x, y, GetTexture(textures))
+    public CheckPoint(int x, int y, TextureManager textures) : base(x, y, GetTexture(textures))
     { }
     private CheckPoint(int x, int y, Texture texture, bool collected) : base(x, y, texture)
     {
@@ -36,9 +36,9 @@ public class CheckPoint : Collectable
         if (!IsPlayerTouching(out Player? player))
             return;
         Collected = true;
-        Texture.Change(ActiveTextureName);
+        Texture.ChangeTexture(ActiveTextureName);
         (_checkPoints ?? throw new NullReferenceException("Checkpoints was null.")).MakeSnapshot(this);
     }
     public override GameObject? Clone(Objects objects) => new CheckPoint(X, Y, Texture, Collected);
-    private static Texture GetTexture(Textures textures) => new Texture(InactiveTextureName, textures);
+    private static Texture GetTexture(TextureManager textures) => new Texture(InactiveTextureName, textures);
 }

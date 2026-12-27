@@ -1,5 +1,4 @@
 ﻿using JumpOn.Entities;
-using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.TextureSystem;
 
@@ -8,7 +7,7 @@ namespace JumpOn.Interactables;
 public class Ladder : Interactable
 {
     private const string TextureName = "ladderPart";
-    public Ladder(int x, int y, Textures textures, int length) : base(x, y, GetTexture(textures, length), false)
+    public Ladder(int x, int y, TextureManager textures, int length) : base(x, y, GetTexture(textures, length), false)
     {
         if (length <= 0)
             throw new ArgumentException("partsCount <= 0");
@@ -23,7 +22,6 @@ public class Ladder : Interactable
             throw new ArgumentException("offset < 0");
         entity.X = X + offset;
     }
-    private static Texture GetTexture(Textures textures, int length) => new Texture(TextureName, textures, height: length);
     public static bool IsEntityOnTopOfLadder(Entity entity)
     {
         if (!entity.IsBordersCollision(out GameObject? sprite, [typeof(Ladder)]))
@@ -32,4 +30,5 @@ public class Ladder : Interactable
         int distance = ladder.Y - (entity.Y + entity.Height);
         return distance == -1;
     }
+    private static Texture GetTexture(TextureManager textures, int length) => new Texture(TextureName, textures, height: length);
 }

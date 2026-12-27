@@ -21,7 +21,7 @@ public class Switch : Interactable
     private bool _interactedLastTick;
     private int _lastMsPulled;
     private bool _pulled;
-    public Switch(int x, int y, GameObject connectedObject, Input input, Camera camera, MobileInfoBox infoBox, Textures textures, Clock clock) : base(x, y, GetTexture(textures), true)
+    public Switch(int x, int y, GameObject connectedObject, Input input, Camera camera, MobileInfoBox infoBox, TextureManager textures, Clock clock) : base(x, y, GetTexture(textures), true)
     {
         _infoBox = infoBox;
         _interactingKey = input.Get(KeyName);
@@ -87,5 +87,5 @@ public class Switch : Interactable
         await Task.Delay(200);
         _camera.LockPosition = false;
     }
-    private static Texture GetTexture(Textures textures) => new Texture(TextureName, textures);
+    private static Texture GetTexture(TextureManager textures) => new Texture(TextureName, textures);
 }

@@ -11,7 +11,7 @@ public class Box : Entity
     private const double DefaultMaxHealth = 4.0;
     private static readonly Direction[] CheckDirections = [Direction.Left, Direction.Right];
     private readonly int _xSpawn, _ySpawn;
-    public Box(int x, int y, Clock clock, Textures textures) : base(x, y, DefaultMaxHealth, clock, GetTexture(textures))
+    public Box(int x, int y, Clock clock, TextureManager textures) : base(x, y, DefaultMaxHealth, clock, GetTexture(textures))
     {
         _xSpawn = x; _ySpawn = y;
     }
@@ -26,7 +26,7 @@ public class Box : Entity
         if (GetFallDamage(out _))
         {
             Damage(DamagePerFall, true, false);
-            Texture.Change(BoxDamagedName);
+            Texture.ChangeTexture(BoxDamagedName);
         }
         if (!Alive)
         {
@@ -50,5 +50,5 @@ public class Box : Entity
             VelocityX = objectVelocityX * (!isBox ? 0.6 : 1);
         base.TickUpdate();
     }
-    private static Texture GetTexture(Textures textures) => new Texture(BoxUndamagedName, textures);
+    private static Texture GetTexture(TextureManager textures) => new Texture(BoxUndamagedName, textures);
 }

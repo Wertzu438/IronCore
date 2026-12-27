@@ -19,7 +19,7 @@ public class Goal : Interactable
     private bool _interactedLastTick;
     private GameKey[]? _keys;
     private bool _open;
-    public Goal(int x, int y, Textures textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures), true)
+    public Goal(int x, int y, TextureManager textures, Input input, MobileInfoBox infoBox) : base(x, y, GetTexture(textures), true)
     {
         _interactingKey = input.Get(KeyName);
         _infoBox = infoBox;
@@ -51,7 +51,7 @@ public class Goal : Interactable
             return false;
         _open = true;
         _infoBox.Visible = false;
-        Texture.Change(OpenTextureName);
+        Texture.ChangeTexture(OpenTextureName);
         Thread.Sleep(350);
         return true;
     }
@@ -81,5 +81,5 @@ public class Goal : Interactable
         ui.Add(new InfoIndicator(goals[0], "🚩", () => goals[0].CollectedAllKeys));
         return goals[0];
     }
-    private static Texture GetTexture(Textures textures) => new Texture(CloseTextureName, textures);
+    private static Texture GetTexture(TextureManager textures) => new Texture(CloseTextureName, textures);
 }

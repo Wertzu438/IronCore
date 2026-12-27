@@ -21,7 +21,7 @@ public class Player : LivingEntity
     private (int LastCoordinateChanged, int Index) _textureInfo;
     private PlayerAction _action;
     private PlayerData _data;
-    public Player(int x, int y, Textures textures, Input input, Clock clock) : base(x, y, 5, clock, new Texture("playerStand", textures))
+    public Player(int x, int y, TextureManager textures, Input input, Clock clock) : base(x, y, 5, clock, new Texture("playerStand", textures))
     {
         _movementKeys = [input.Get("A"), input.Get("D"), input.Get("Space"), input.Get("W"), input.Get("S")];
         _action = PlayerAction.StandRight;
@@ -37,7 +37,7 @@ public class Player : LivingEntity
     {
         if (!Alive)
         {
-            Texture.Change("deadEntity");
+            Texture.ChangeTexture("deadEntity");
             StopMovingX(); StopMovingY();
             PauseGravity = false;
             return;
@@ -49,7 +49,7 @@ public class Player : LivingEntity
         if (Jump())
             SetNewVelocity(Direction.Up, 100);
         (string name, bool mirror) = GetNewTextureInfo();
-        Texture.Change(name, mirror: mirror);
+        Texture.ChangeTexture(name, mirror: mirror);
         if (!OnScene(Direction.Right)) 
             SetBackInScene();
         base.TickUpdate();

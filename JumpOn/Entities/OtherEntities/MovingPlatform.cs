@@ -12,7 +12,7 @@ public class MovingPlatform : MovingObject
     private readonly double _xVelocity, _yVelocity;
     private readonly int _xSpawn, _ySpawn;
     private readonly int _distance;
-    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, Textures textures, int length) : base(x, y, 1, true, GetTexture(textures, length))
+    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, TextureManager textures, int length) : base(x, y, 1, true, GetTexture(textures, length))
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;
@@ -57,5 +57,5 @@ public class MovingPlatform : MovingObject
         }
     }
     public override GameObject? Clone(Objects objects) => new MovingPlatform(_xSpawn, _ySpawn, Texture, _xVelocity, _yVelocity, _distance);
-    private static Texture GetTexture(Textures textures, int length) => new Texture(TextureName, textures, width: length);
+    private static Texture GetTexture(TextureManager textures, int length) => new Texture(TextureName, textures, width: length);
 }
