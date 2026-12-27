@@ -1,4 +1,5 @@
-﻿using MCR_Engine.Core;
+﻿using System.Diagnostics;
+using MCR_Engine.Core;
 using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.ObjectSystem;
@@ -38,7 +39,25 @@ public abstract class GameObject : IComparable<GameObject>
         set => _layer = (value is >= MinLayer and < MaxLayer ? value : throw new ArgumentException($"Value must >= 0 and < {MaxLayer}. ({value})"));
     }
     public bool Visible { get; private set; }
+    public virtual void Initialize()
+    {
+        if (Objects is null)
+            throw new InvalidOperationException("Sprite manager is not set.");
+        if (Texture.Manager is null)
+            throw new InvalidOperationException("Texture manager is not set.");
+    }
     public virtual void TickUpdate() { }
+    public int CompareTo(GameObject? other)
+    {
+        if (ReferenceEquals(this, other)) 
+            return 0;
+        if (other is null)
+            return 1;
+        int layerCompare = _layer.CompareTo(other._layer);
+        if (layerCompare != 0)
+            return layerCompare;
+        return (Width * Height).CompareTo(other.Width * other.Height);
+    }
     public int GetDistanceToNextObject(Direction direction, bool onlyWithCollision, Type[]? searchFor = null)
     {
         ArgumentNullException.ThrowIfNull(Objects);
@@ -89,15 +108,5 @@ public abstract class GameObject : IComparable<GameObject>
             await Task.Delay(msBetweenChange);
         }
     }
-    public int CompareTo(GameObject? other)
-    {
-        if (ReferenceEquals(this, other)) 
-            return 0;
-        if (other is null)
-            return 1;
-        int layerCompare = _layer.CompareTo(other._layer);
-        if (layerCompare != 0)
-            return layerCompare;
-        return (Width * Height).CompareTo(other.Width * other.Height);
-    }
+    public override string ToString() => $"{GetType().Name}: [{X}|{Y}]";
 }
