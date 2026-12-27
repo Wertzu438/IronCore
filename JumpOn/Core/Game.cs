@@ -45,9 +45,9 @@ public class Game
         _sideBar = [
             (InfoBox)UI.Add(new InfoBox(22, 6, 2, 1, true, () => true, dontFlipX: false)), 
             (InfoBox)UI.Add(new InfoBox(22, 6, 2, 8, true, () => true, dontFlipX: false)), 
-            (InfoBox)UI.Add(new InfoBox(22, 8, 2, 15, true, () => true, dontFlipX: false)),
+            (InfoBox)UI.Add(new InfoBox(22, 9, 2, 15, true, () => true, dontFlipX: false)),
         ];
-        _player = (Player)_scene.Objects.Add(new Player(0, 0, Textures, Input, _clock));
+        _player = (Player)_scene.Objects.Add(new Player(0, 0, TextureManager, Input, _clock));
         _lastUpdatedPerformanceMs = int.MinValue;
         _lastChangedSideBarVisibilityMs = int.MinValue;
         LoadContent(true);
@@ -55,7 +55,7 @@ public class Game
     }
     private Input Input => _engine.Input;
     private UIManager UI => _engine.UI;
-    private Textures Textures => _engine.Textures;
+    private TextureManager TextureManager => _engine.TextureManager;
     private Camera Camera => _engine.Camera;
     public bool Play(out int? passedSeconds, out PlayerData? gameData)
     {
@@ -120,6 +120,7 @@ public class Game
     }
     private void LoadContent(bool firstLoad)
     {
+        _scene.Objects.InitializeObjects();
         UI.Clear(typeof(InfoIndicator));
         _mobileInfoBox.Visible = false;
         _goal = Goal.LoadGoal(_scene.Objects, UI);
@@ -137,7 +138,7 @@ public class Game
     {
         _sideBar[0].UpdateContent([["!SPIELINFO"], [$"🎯 Level: {_account.CurrentLevel+1}", $"🔐 Schlüssel: {_goal.CollectedKeysAmount}/{_goal.KeysAmount} "]]);
         _sideBar[1].UpdateContent([["!SPIELER"], [$"👤 Name: {_account.Name}", $"❤️ Leben: {Math.Round(_player.Health, 2)}/{Player.MaxHealth}"]]);
-        _sideBar[2].UpdateContent([["!TASTENINFO"], [$"[{PauseKeyName}] ⏸️ Pause", $"[{RespawnKeyName}] 🔄 Respawnen", $"[{LeaveKeyName}] 🏠 Verlassen", $"[{SideBarVisiblityKeyName}] 🙈 UI verst."]]);
+        _sideBar[2].UpdateContent([["!TASTENINFO"], [$"[{PauseKeyName}] ⏸️ Pause", $"[{RespawnKeyName}] 🔄 Respawnen", $"[{LeaveKeyName}] 🏠 Verlassen", $"[{SideBarVisiblityKeyName}] 🙈 UI verst.", $"[✥] 📷 Kamera bew."]]);
         if (_lastUpdatedPerformanceMs + 100 > _clock.PassedMilliSeconds)
             return;
         _lastUpdatedPerformanceMs = _clock.PassedMilliSeconds;
