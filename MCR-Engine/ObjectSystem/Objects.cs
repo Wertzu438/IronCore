@@ -11,6 +11,7 @@ public class Objects : IEnumerable<GameObject>
     private float _deltaTime;
     internal Objects(Scene scene)
     {
+        Count = 0;
         _objects = [];
         _scene = scene;
         _map = new GameObject[GameObject.MaxLayer][,];
@@ -26,8 +27,8 @@ public class Objects : IEnumerable<GameObject>
             Add(s);
         }
     }
+    public int Count { get; private set; }
     public float DeltaTime => _deltaTime >= 0 ? _deltaTime : 0;
-    public int Count => _objects.Count;
     public void Update(float deltaTime)
     {
         _deltaTime = deltaTime;
@@ -38,27 +39,58 @@ public class Objects : IEnumerable<GameObject>
     {
         ArgumentNullException.ThrowIfNull(gameObject);
         gameObject.SetObjectManager(this);
-        _objects.Add(gameObject);
-        return  gameObject;
+        lock (_objects)
+            _objects.Add(gameObject);
+        Count++;
+        return gameObject;
     }
     public GameObject Get(int index)
     {
-        if (index < 0 || index >= _objects.Count)
-            throw new ArgumentOutOfRangeException(nameof(index));
-        return _objects[index];
+        lock (_objects)
+        {
+            if (index < 0 || index >= Count)
+                throw new ArgumentOutOfRangeException(nameof(index));
+            return _objects[index];
+        }
     }
     public int GetIndex(GameObject gameObject)
     {
-        for (int i = 0; i < Count; i++)
-            if (gameObject == _objects[i])
-                return i;
+        lock (_objects)
+        {
+            for (int i = 0; i < Count; i++)
+                if (gameObject == _objects[i])
+                    return i;
+        }
         return -1;
     }
-    public bool Remove(GameObject gameObject) => _objects.Remove(gameObject);
+    public bool Remove(GameObject gameObject)
+    {
+        lock (_objects)
+        {
+            Count--;
+            return _objects.Remove(gameObject);
+        }
+    }
+    public void InitializeObjects()
+    {
+        lock (_objects)
+        {
+            for (int i =  0; i < Count; i++)
+                _objects[i].Initialize();
+        }
+    }
+    public bool Contains(GameObject gameObject)
+    {
+        lock (_objects)
+            return _objects.Contains(gameObject);
+    }
+    public T[] GetAllObjectsOfType<T>()
+    {
+        lock  (_objects)
+            return _objects.OfType<T>().ToArray();
+    }
     public Objects Clone() => new Objects(_scene);
-    public bool Contains(GameObject gameObject) => _objects.Contains(gameObject);
-    public T[] GetAllObjectsOfType<T>() => _objects.OfType<T>().ToArray();
-    public GameObject? GetObjectMapPixel(int x, int y, Type[]? searchFor = null, bool onlyWithCollision = false)
+    internal GameObject? GetObjectMapPixel(int x, int y, Type[]? searchFor = null, bool onlyWithCollision = false)
     {
         if (!_scene.ValidPixelCoordinates(x, y))
             throw new ArgumentException($"Invalid pixel coordinates {x},{y}");
@@ -87,19 +119,22 @@ public class Objects : IEnumerable<GameObject>
     internal bool Collision(GameObject searchingGameObject, bool searchExact, out GameObject? collidedGameObject, Type[]? searchFor = null)
     {
         collidedGameObject = null;
-        foreach (var currentGameObject in _objects)
+        lock (_objects)
         {
-            if (searchFor is not null && !searchFor.Any(t => t.IsInstanceOfType(currentGameObject)))
-                continue;
-            if (currentGameObject == searchingGameObject)
-                continue;
-            if (!currentGameObject.IsCollidable && searchFor is null)
-                continue;
-            if (!ObjectBordersTouching(currentGameObject, searchingGameObject))
-                continue;
-            collidedGameObject = currentGameObject;
-            if (!searchExact || ObjectsOverlap(currentGameObject, searchingGameObject))
-                return true;
+            foreach (var currentGameObject in _objects)
+            {
+                if (searchFor is not null && !searchFor.Any(t => t.IsInstanceOfType(currentGameObject)))
+                    continue;
+                if (currentGameObject == searchingGameObject)
+                    continue;
+                if (!currentGameObject.IsCollidable && searchFor is null)
+                    continue;
+                if (!ObjectBordersTouching(currentGameObject, searchingGameObject))
+                    continue;
+                collidedGameObject = currentGameObject;
+                if (!searchExact || ObjectsOverlap(currentGameObject, searchingGameObject))
+                    return true;
+            }
         }
         return false;
     }
@@ -178,10 +213,11 @@ public class Objects : IEnumerable<GameObject>
     private void UpdateMap()
     {
         ClearMap();
-        foreach (GameObject gameObject in _objects)
+        lock (_objects)
         {
-            for (int y = 0; y < gameObject.Height; y++)
+            foreach (GameObject gameObject in _objects)
             {
+                for (int y = 0; y < gameObject.Height; y++)
                 for (int x = 0; x < gameObject.Width; x++)
                 {
                     int xObject = gameObject.X + x, yObject = gameObject.Y + y;
@@ -204,8 +240,12 @@ public class Objects : IEnumerable<GameObject>
     }
     private void UpdateObjects()
     {
-        for (int i = 0; i < _objects.Count; i++)
-            _objects[i].TickUpdate();
+        lock (_objects)
+        {
+            for (int i = 0; i < Count; i++)
+                _objects[i].TickUpdate();
+                
+        }
     }
     private static bool ObjectsOverlap(GameObject s1, GameObject s2)
     {
@@ -219,6 +259,11 @@ public class Objects : IEnumerable<GameObject>
     {
         return o1.X + o1.Width > o2.X && o1.Y + o1.Height > o2.Y && o1.X < o2.X + o2.Width && o1.Y < o2.Y + o2.Height;
     }
-    public IEnumerator<GameObject> GetEnumerator() => new ObjectsEnumerator(_objects);
+    public IEnumerator<GameObject> GetEnumerator()
+    {
+        lock (_objects)
+            return new ObjectsEnumerator(_objects);
+    }
+
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
