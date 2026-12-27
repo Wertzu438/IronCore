@@ -45,6 +45,7 @@ public abstract class GameObject : IComparable<GameObject>
             throw new InvalidOperationException("Sprite manager is not set.");
         if (Texture.Manager is null)
             throw new InvalidOperationException("Texture manager is not set.");
+        Debug.WriteLine($"Initializing {ToString()}...");
     }
     public virtual void TickUpdate() { }
     public int CompareTo(GameObject? other)
