@@ -17,7 +17,7 @@ public class LaserDevice : Trap
     private readonly Clock _clock;
     private readonly int _onMs, _offMs;
     private int _lastMsChanged;
-    public LaserDevice(int x, int y, int onMs, int offMs, Textures textures, Clock clock) : base(x, y, CreateTexture(textures), false)
+    public LaserDevice(int x, int y, int onMs, int offMs, TextureManager textures, Clock clock) : base(x, y, CreateTexture(textures), false)
     {
         _ray = new Ray(RayX, RayY, textures, 1);
         _clock = clock;
@@ -29,12 +29,14 @@ public class LaserDevice : Trap
     private int RayX => X + (Width / 2);
     private int RayY => Y + Height;
     public override GameObject? Clone(Objects objects) => new LaserDevice(X, Y, _onMs, _offMs, Texture.Manager, _clock);
+    public override void Initialize()
+    {
+        base.Initialize();
+        Objects?.Add(_ray);
+        _ray.UpdateHeight();
+    }
     public override void TickUpdate()
     {
-        ArgumentNullException.ThrowIfNull(Objects);
-        if (!Objects.Contains(_ray))
-            Objects.Add(_ray);
-        _ray.UpdateTexture();
         if (_lastMsChanged < _clock.PassedMilliSeconds - GetTime())
         {
             _lastMsChanged = _clock.PassedMilliSeconds;
@@ -51,5 +53,5 @@ public class LaserDevice : Trap
         return true;
     }
     private int GetTime() => _ray.Visible ? _onMs : _offMs;
-    private static Texture CreateTexture(Textures textures) => new Texture(LaserDeviceTextureName, textures); 
+    private static Texture CreateTexture(TextureManager textures) => new Texture(LaserDeviceTextureName, textures); 
 }
