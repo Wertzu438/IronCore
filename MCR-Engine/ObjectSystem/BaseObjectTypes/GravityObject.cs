@@ -9,15 +9,15 @@ public abstract class GravityObject : MovingObject
     private double _beforeReductionVelocityX, _beforeReductionVelocityY;
     private double _objBeneathVelocityX, _objBeneathVelocityY;
     private MovingObject? _objectBeneath;
-    protected GravityObject(int x, int y, int layer, Texture texture) : base(x, y, layer, true, texture)
+    protected GravityObject(int x, int y, int layer, Texture texture) : base(x, y, layer, texture, true)
     {
-        _objectBeneath = null;   
-        _objBeneathVelocityX = _objBeneathVelocityY = 0;
         _beforeReductionVelocityX = _beforeReductionVelocityY = 0;
+        _objBeneathVelocityX = _objBeneathVelocityY = 0;
+        _objectBeneath = null;   
     }
+    protected virtual bool PauseGravity => false;
     private double CombinedVelocityX => _beforeReductionVelocityX + (_objectBeneath is null ? _objBeneathVelocityX : _objectBeneath.GetVelocity().X);
     private double CombinedVelocityY => _beforeReductionVelocityY + (_objectBeneath is null ? _objBeneathVelocityY : _objectBeneath.GetVelocity().Y);
-    protected bool PauseGravity { get; set; }
     public override void TickUpdate()
     {
         if (!PauseGravity)
