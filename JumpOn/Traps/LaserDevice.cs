@@ -32,10 +32,10 @@ public class LaserDevice : Trap
     {
         base.Initialize();
         Objects?.Add(_ray);
-        _ray.UpdateHeight();
     }
     public override void TickUpdate()
     {
+        _ray.UpdateHeight();
         if (_lastMsChanged < _clock.PassedMilliSeconds - GetTime())
         {
             _lastMsChanged = _clock.PassedMilliSeconds;
