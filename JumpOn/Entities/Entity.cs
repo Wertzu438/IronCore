@@ -68,7 +68,6 @@ public abstract class Entity : GravityObject
         fallDamage = 0;
         return false;
     }
-    protected override bool IsFloorBeneath() => base.IsFloorBeneath() || GetDistanceToNextObject(Direction.Down, false, [typeof(MovingPlatform)]) is 0;
     protected void MoveOnX(Direction direction, double acceleration, double maxSpeed)
     {
         if (Engine.Contains(direction, [Direction.None, Direction.Up, Direction.Down]))
