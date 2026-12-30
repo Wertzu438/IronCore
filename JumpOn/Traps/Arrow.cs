@@ -8,7 +8,7 @@ namespace JumpOn.Traps;
 public class Arrow : MovingObject
 {
     private const string TextureName = "arrow";
-    public Arrow(int x, int y, TextureManager textures, Direction direction) : base(x, y, 1, false, CreateTexture(textures, direction))
+    public Arrow(int x, int y, TextureManager textures, Direction direction) : base(x, y, 1, CreateTexture(textures, direction), false)
     {
         if (direction is not (Direction.Left or Direction.Right))
             throw new ArgumentException("Direction must be either Left or Right");
