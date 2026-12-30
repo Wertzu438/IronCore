@@ -33,16 +33,15 @@ public class Player : LivingEntity
     protected override double ClimbingSpeed => 20;
     protected override double HangingSpeed => 20;
     protected override bool IsInteractingWithInteractable => (_action is PlayerAction.Climb or PlayerAction.Hang);
+    protected override bool PauseGravity => IsInteractingWithInteractable;
     public override void TickUpdate()
     {
         if (!Alive)
         {
             Texture.ChangeTexture("deadEntity");
             StopMovingX(); StopMovingY();
-            PauseGravity = false;
             return;
         }
-        PauseGravity = IsInteractingWithInteractable;
         if (GetFallDamage(out double fallDamage))
             Damage(fallDamage, true, true);
         _action = GetAction(GetDirection());
