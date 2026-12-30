@@ -1,7 +1,7 @@
 ﻿using JumpOn.Core;
 using JumpOn.Entities;
-using JumpOn.Entities.LivingEntities;
-using JumpOn.Entities.OtherEntities;
+using JumpOn.Entities.Characters;
+using JumpOn.Entities.Mechanisms;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.TextureSystem;

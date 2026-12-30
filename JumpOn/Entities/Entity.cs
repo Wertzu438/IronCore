@@ -1,5 +1,4 @@
-﻿using JumpOn.Entities.LivingEntities;
-using JumpOn.Entities.OtherEntities;
+﻿using JumpOn.Entities.Mechanisms;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;

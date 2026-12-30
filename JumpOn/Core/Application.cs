@@ -1,6 +1,5 @@
 ﻿using System.Text;
 using JumpOn.Entities;
-using JumpOn.Entities.LivingEntities;
 using JumpOn.UI.InfoBoxes;
 using JumpOn.UI.Menus;
 using MCR_Engine.Core;

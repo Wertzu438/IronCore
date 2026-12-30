@@ -4,7 +4,7 @@ using MCR_Engine.InputSystem;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.TextureSystem;
 
-namespace JumpOn.Entities.LivingEntities;
+namespace JumpOn.Entities.Characters;
 
 public class Player : LivingEntity
 {

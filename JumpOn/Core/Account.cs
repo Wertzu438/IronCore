@@ -1,5 +1,4 @@
 ﻿using JumpOn.Entities;
-using JumpOn.Entities.LivingEntities;
 
 namespace JumpOn.Core;
 

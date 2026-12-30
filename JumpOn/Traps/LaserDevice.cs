@@ -1,6 +1,5 @@
 ﻿using JumpOn.Entities;
-using JumpOn.Entities.LivingEntities;
-using JumpOn.Entities.OtherEntities;
+using JumpOn.Entities.Characters;
 using JumpOn.Interactables;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;

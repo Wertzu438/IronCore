@@ -1,10 +1,8 @@
-﻿using JumpOn.Entities.LivingEntities;
-using MCR_Engine.Core;
-using MCR_Engine.ObjectSystem;
+﻿using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
 using MCR_Engine.TextureSystem;
 
-namespace JumpOn.Entities.OtherEntities;
+namespace JumpOn.Entities.Mechanisms;
 
 public class MovingPlatform : MovingObject
 {
@@ -12,13 +10,13 @@ public class MovingPlatform : MovingObject
     private readonly double _xVelocity, _yVelocity;
     private readonly int _xSpawn, _ySpawn;
     private readonly int _distance;
-    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, TextureManager textures, int length) : base(x, y, 1, true, GetTexture(textures, length))
+    public MovingPlatform(int x, int y, double xVelocity, double yVelocity, int distance, TextureManager textures, int length) : base(x, y, 1, GetTexture(textures, length), true)
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;
         _distance = distance;
     }
-    private MovingPlatform(int x, int y, Texture texture, double xVelocity, double yVelocity, int distance) : base(x, y, 1, true, texture)
+    private MovingPlatform(int x, int y, Texture texture, double xVelocity, double yVelocity, int distance) : base(x, y, 1, texture, true)
     {
         _xSpawn = x; _ySpawn = y;
         VelocityX = _xVelocity = xVelocity; VelocityY = _yVelocity = yVelocity;

@@ -1,4 +1,5 @@
-﻿using MCR_Engine.Core;
+﻿using System.Diagnostics;
+using MCR_Engine.Core;
 using MCR_Engine.TextureSystem;
 
 namespace MCR_Engine.ObjectSystem.BaseObjectTypes;

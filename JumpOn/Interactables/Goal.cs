@@ -1,6 +1,6 @@
 ﻿using JumpOn.Collectables;
 using JumpOn.Entities;
-using JumpOn.Entities.LivingEntities;
+using JumpOn.Entities.Characters;
 using JumpOn.Interactables;
 using JumpOn.UI.InfoBoxes;
 using MCR_Engine.Core;

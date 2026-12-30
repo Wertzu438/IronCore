@@ -1,10 +1,10 @@
-﻿using JumpOn.Entities.OtherEntities;
+﻿using JumpOn.Entities.Mechanisms;
 using JumpOn.Interactables;
 using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.TextureSystem;
 
-namespace JumpOn.Entities.LivingEntities;
+namespace JumpOn.Entities.Characters;
 
 public abstract class LivingEntity : Entity
 {

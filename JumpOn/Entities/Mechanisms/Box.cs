@@ -3,7 +3,7 @@ using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
 using MCR_Engine.TextureSystem;
 
-namespace JumpOn.Entities.OtherEntities;
+namespace JumpOn.Entities.Mechanisms;
 
 public class Box : Entity
 {
