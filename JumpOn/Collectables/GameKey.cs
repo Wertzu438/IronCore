@@ -17,9 +17,7 @@ public class GameKey : Collectable
     public override void TickUpdate()
     {
         if (IsPlayerTouching(out _) && !Collected)
-        {
             IsCollected = true;
-        }
     }
     public override GameObject? Clone(Objects objects) => new GameKey(X, Y, Texture, Collected);
     private static Texture GetTexture(TextureManager textures) => new Texture(TextureName, textures);
