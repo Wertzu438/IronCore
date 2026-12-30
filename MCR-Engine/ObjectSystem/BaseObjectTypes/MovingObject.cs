@@ -7,14 +7,14 @@ namespace MCR_Engine.ObjectSystem.BaseObjectTypes;
 public abstract class MovingObject : GameObject
 {
     protected double VelocityX, VelocityY;
-    protected MovingObject(int x, int y, int layer, bool collision, Texture texture, bool visible = true) : base(x, y, texture, layer, collision)
+    protected MovingObject(int x, int y, int layer, Texture texture, bool collision, bool visible = true) : base(x, y, texture, layer, collision)
     {
         VelocityX = VelocityY = 0;
         ChangeVisibility(visible);
     }
     public bool Move => Math.Abs(VelocityX) + Math.Abs(VelocityY) > 0;
-    protected virtual bool StopOnCollisionX => true;
-    protected virtual bool StopOnCollisionY => true;
+    protected virtual bool MoveWhenTrueX => true;
+    protected virtual bool MoveWhenTrueY => true;
     public override void TickUpdate() => MoveAndCheckForCollision(VelocityX, VelocityY);
     public void AddVelocity(Direction direction, double acceleration, double maxVelocity)
     {
@@ -55,30 +55,38 @@ public abstract class MovingObject : GameObject
         {
             if (i < velocityStepsY.Length)
             {
-                if (!TryMoveY(velocityStepsY[i]) && StopOnCollisionY)
+                if (!TryMoveY(velocityStepsY[i]))
                     StopMovingY();
             }
             if (i < velocityStepsX.Length)
             {
-                if (!TryMoveX(velocityStepsX[i]) && StopOnCollisionX)
+                if (!TryMoveX(velocityStepsX[i]))
                     StopMovingX();
             }
         }
     }
     private bool TryMoveX(double xAdd)
     {
+        if (Math.Abs(xAdd) > 1)
+            throw new ArgumentException("xAdd must be smaller than or equal to |1|.");
+        if (!MoveWhenTrueX)
+            return false;
         double xOld = CurrentX;
         CurrentX += xAdd;
-        if (!HasCollision || !IsBordersCollision(out _))
+        if (!(HasCollision && IsBordersCollision(out _)))
             return true;
         CurrentX = xOld;
         return false;
     }
     private bool TryMoveY(double yAdd)
     {
+        if (Math.Abs(yAdd) > 1)
+            throw new ArgumentException("yAdd must be smaller than or equal to |1|.");
+        if (!MoveWhenTrueY)
+            return false;
         double yOld = CurrentY;
         CurrentY += yAdd;
-        if (!IsBordersCollision(out _))
+        if (!(HasCollision && IsBordersCollision(out _)))
             return true;
         CurrentY = yOld;
         return false;
@@ -88,9 +96,7 @@ public abstract class MovingObject : GameObject
         double[] velocitySteps = new double[Math.Abs((int)velocity) + 1];
         double velocityPerStep = velocity / velocitySteps.Length;
         for (int i = 0; i < velocitySteps.Length; i++)
-        {
             velocitySteps[i] = velocityPerStep;
-        }
         return velocitySteps;
     }
 }
