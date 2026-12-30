@@ -12,7 +12,9 @@ public abstract class Collectable : NonSolidObject
 {
     protected bool Collected;
     protected Collectable(int x, int y, Texture texture) : base(x, y, 3, texture)
-    { }
+    {
+        Collected = false;
+    }
     public virtual bool IsCollected
     {
         get => Collected;
