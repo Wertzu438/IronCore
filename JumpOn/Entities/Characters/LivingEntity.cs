@@ -17,7 +17,7 @@ public abstract class LivingEntity : Entity
     protected abstract double ClimbingSpeed { get; }
     protected abstract double HangingSpeed { get; }
     protected abstract bool IsInteractingWithInteractable { get; }
-    protected override bool StopOnCollisionX => false;
+    protected override bool MoveWhenTrueY => !(Ladder.IsEntityOnTopOfLadder(this) && VelocityY > 0);
     protected override bool ResetFallDamage => base.ResetFallDamage || OnLadder || OnBar;
     private bool OnBar => _currentInteractable is Bar;
     private bool OnLadder => _currentInteractable is Ladder;
@@ -32,7 +32,7 @@ public abstract class LivingEntity : Entity
     }
     public void SetInteractable(Interactable? interactable) => _currentInteractable = interactable;
     protected override bool GetFallDamage(out double fallDamage) => base.GetFallDamage(out fallDamage) && !OnBar;
-    protected override bool IsFloorBeneath() => base.IsFloorBeneath() || Ladder.IsEntityOnTopOfLadder(this) || GetDistanceToNextObject(Direction.Down, false, [typeof(MovingPlatform)]) == 0;
+    protected override bool IsFloorBeneath() => base.IsFloorBeneath() || Ladder.IsEntityOnTopOfLadder(this);
     protected bool Walk(Direction direction)
     {
         if (Engine.Contains(direction, [Direction.None, Direction.Up, Direction.Down]))
