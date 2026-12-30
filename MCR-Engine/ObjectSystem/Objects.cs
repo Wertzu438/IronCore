@@ -244,7 +244,6 @@ public class Objects : IEnumerable<GameObject>
         {
             for (int i = 0; i < Count; i++)
                 _objects[i].TickUpdate();
-                
         }
     }
     private static bool ObjectsOverlap(GameObject s1, GameObject s2)

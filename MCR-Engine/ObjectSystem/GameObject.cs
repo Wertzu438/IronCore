@@ -109,5 +109,5 @@ public abstract class GameObject : IComparable<GameObject>
             await Task.Delay(msBetweenChange);
         }
     }
-    public override string ToString() => $"{GetType().Name}: [{X}|{Y}]";
+    public override string ToString() => $"{GetType().Name}: [{X}|{Y}] -- [{X + Width}|{Y + Height}]";
 }
