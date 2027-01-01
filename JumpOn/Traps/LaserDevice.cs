@@ -12,16 +12,15 @@ public class LaserDevice : Trap
 {
     private const double EntityDamage = 3;
     private const string LaserDeviceTextureName = "laserDevice", RayTextureName = "laserPart";
-    private readonly Ray _ray;
-    private readonly Clock _clock;
     private readonly int _onMs, _offMs;
+    private readonly Clock _clock;
+    private readonly Ray _ray;
     private int _lastMsChanged;
     public LaserDevice(int x, int y, int onMs, int offMs, TextureManager textures, Clock clock) : base(x, y, CreateTexture(textures), false)
     {
-        _ray = new Ray(RayX, RayY, textures, 1);
+        _ray = new Ray(RayX, RayY, textures);
+        _onMs = onMs; _offMs = offMs;
         _clock = clock;
-        _onMs = onMs;
-        _offMs = offMs;
         _lastMsChanged = clock.PassedMilliSeconds + 2;
     }
     protected override double Damage => EntityDamage;
@@ -35,7 +34,6 @@ public class LaserDevice : Trap
     }
     public override void TickUpdate()
     {
-        _ray.UpdateHeight();
         if (_lastMsChanged < _clock.PassedMilliSeconds - GetTime())
         {
             _lastMsChanged = _clock.PassedMilliSeconds;

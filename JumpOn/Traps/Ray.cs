@@ -9,10 +9,9 @@ namespace JumpOn.Traps;
 public class Ray : NonSolidObject
 {
     private const string TextureName = "laserPart";
-    public Ray(int x, int y, TextureManager textures, int rayHeight) : base(x, y, 1, CreateTexture(textures, rayHeight), false)
-    { }
+    public Ray(int x, int y, TextureManager textures) : base(x, y, 1, CreateTexture(textures), false) { }
     public override GameObject? Clone(Objects objects) => null;
-    public void UpdateHeight()
+    public override void TickUpdate()
     {
         GameObject? obj = GetNearestObject(Direction.Down, [typeof(SolidObject), typeof(Ladder)]);
         if (obj == null)
@@ -22,5 +21,5 @@ public class Ray : NonSolidObject
             return;
         Texture.ChangeTexture(TextureName, height: newHeight);
     }
-    private static Texture CreateTexture(TextureManager textures, int rayHeight) => new Texture(TextureName, textures, height: rayHeight);
+    private static Texture CreateTexture(TextureManager textures) => new Texture(TextureName, textures, height: 1);
 }
