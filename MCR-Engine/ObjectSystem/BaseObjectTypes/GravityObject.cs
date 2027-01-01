@@ -45,7 +45,10 @@ public abstract class GravityObject : MovingObject
         if (IsFloorBeneath())
         {
             if (VelocityY > 0)
+            {
                 StopMovingY();
+                _beforeReductionVelocityY = 0;
+            }
             return;
         }
         AddVelocity(Direction.Down, DefaultGravity, MaxGravity);
