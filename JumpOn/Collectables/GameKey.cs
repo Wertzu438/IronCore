@@ -7,8 +7,7 @@ namespace JumpOn.Collectables;
 public class GameKey : Collectable
 {
     private const string TextureName = "key";
-    public GameKey(int x, int y, TextureManager textures) : base(x, y, GetTexture(textures))
-    { }
+    public GameKey(int x, int y, TextureManager textures) : base(x, y, GetTexture(textures)) { }
     private GameKey(int x, int y, Texture texture, bool collected) : base(x, y, texture)
     {
         Collected = collected;

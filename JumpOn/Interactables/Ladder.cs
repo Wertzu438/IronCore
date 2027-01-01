@@ -12,8 +12,7 @@ public class Ladder : Interactable
         if (length <= 0)
             throw new ArgumentException("partsCount <= 0");
     }
-    private Ladder(int x, int y, Texture texture) : base(x, y, texture, false)
-    { }
+    private Ladder(int x, int y, Texture texture) : base(x, y, texture, false) { }
     public override GameObject? Clone(Objects objects) => new Ladder(X, Y, Texture);
     public void CenterEntity(Entity entity)
     {
