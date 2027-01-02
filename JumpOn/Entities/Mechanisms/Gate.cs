@@ -11,18 +11,19 @@ namespace JumpOn.Entities.Mechanisms;
 public class Gate : SolidObject
 {
     private const string TextureName = "metalWall";
+    private readonly GateDevice _gateDevice;
     private int _maxHeight;
-    public Gate(int x, int y, TextureManager manager, bool visible) : base(x, y, 0, GetTexture(manager), visible)
+    public Gate(int x, int y, TextureManager manager, GateDevice gateDevice) : base(x, y, 0, GetTexture(manager), !gateDevice.Open)
     {
         CurrentlyMoving = false;
+        _gateDevice = gateDevice;
         _maxHeight = 0;
     }
     public bool CurrentlyMoving { get; private set; }
     public override void Initialize()
     {
         base.Initialize();
-        GameObject obj = GetNearestObject(Direction.Down, [typeof(SolidObject)]) ?? throw new NullReferenceException("Kein Boden");
-        _maxHeight = obj.Y - Y;
+        _maxHeight = _gateDevice.GetDistanceToNextObject(Direction.Down, true, [typeof(SolidObject), typeof(Scene)]);
         if (Visible)
             Texture.ChangeTexture(TextureName, height: _maxHeight);
     }

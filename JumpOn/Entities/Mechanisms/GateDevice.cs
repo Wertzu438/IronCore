@@ -10,12 +10,12 @@ public class GateDevice : NonSolidObject
 {
     private const string TextureName = "gateDevice";
     private readonly Gate _gate;
-    private bool _open;
     public GateDevice(int x, int y, TextureManager manager, bool open = false) : base(x, y, 1, GetTexture(manager))
     {
-        _gate = new Gate(X + 2, y, manager, !open);
-        _open = open;
+        _gate = new Gate(X + 2, y + Texture.Height, manager, this);
+        Open = open;
     }
+    public bool Open { get; private set; }
     public override void Initialize()
     {
         base.Initialize();
@@ -23,17 +23,17 @@ public class GateDevice : NonSolidObject
         Switch? lever = (Switch)Objects!.Get(Objects.GetIndex(this) - 1);
         lever.Pulled += OnSwitchPulled;
     }
-    public override GameObject? Clone(Objects objects) => new GateDevice(X, Y, Texture.Manager, _open);
+    public override GameObject? Clone(Objects objects) => new GateDevice(X, Y, Texture.Manager, Open);
     private void OnSwitchPulled(object? sender, EventArgs e)
     {
         if (_gate.CurrentlyMoving)
             return;
-        if (_open)
+        if (Open)
         {
             _gate.CloseGate();
         }
         else _gate.OpenGate();
-        _open = !_open;
+        Open = !Open;
     }
     private static Texture GetTexture(TextureManager textures) => new Texture(TextureName, textures);
 }
