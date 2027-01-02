@@ -29,6 +29,8 @@ public class Objects : IEnumerable<GameObject>
     }
     public int Count { get; private set; }
     public float DeltaTime => _deltaTime >= 0 ? _deltaTime : 0;
+    public int MapWidth => _map[0].GetLength(0);
+    public int MapHeight => _map[0].GetLength(1);
     public void Update(float deltaTime)
     {
         _deltaTime = deltaTime;
@@ -75,6 +77,7 @@ public class Objects : IEnumerable<GameObject>
     {
         lock (_objects)
         {
+            UpdateMap();
             for (int i =  0; i < Count; i++)
                 _objects[i].Initialize();
         }
