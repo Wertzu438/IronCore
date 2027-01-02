@@ -1,10 +1,7 @@
-﻿using System.Diagnostics;
-using JumpOn.Interactables;
-using MCR_Engine.Core;
+﻿using MCR_Engine.Core;
 using MCR_Engine.ObjectSystem;
 using MCR_Engine.ObjectSystem.BaseObjectTypes;
 using MCR_Engine.TextureSystem;
-using Switch = JumpOn.Interactables.Switch;
 
 namespace JumpOn.Entities.Mechanisms;
 
