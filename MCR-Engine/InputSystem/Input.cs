@@ -39,6 +39,8 @@ public class Input : ProcessBase
             while (Action is ProcessAction.Pause || !Engine.TerminalInForeground)
             {
                 State = ProcessState.Paused;
+                foreach (var key in _keys.Values)
+                    key.Pressed = false;
                 Thread.Sleep(1000);
             }
             State = ProcessState.Running;

@@ -22,7 +22,7 @@ public class Key
         set
         {
             lock (this)
-                _pressed = value;
+                _pressed = _virtualPressed = value;
         }
     }
     public async Task PressVirtual(int milliSeconds)
