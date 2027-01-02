@@ -13,7 +13,7 @@ public class GateDevice : NonSolidObject
     private readonly Action<ProcessAction> _changeInputState;
     private readonly Camera _camera;
     private readonly Gate _gate;
-    public GateDevice(int x, int y, TextureManager manager, Camera camera, Action<ProcessAction> changeInputState, bool open = false) : base(x, y, 1, GetTexture(manager))
+    public GateDevice(int x, int y, TextureManager manager, Camera camera, Action<ProcessAction> changeInputState, bool open = false) : base(x, y, 4, GetTexture(manager))
     {
         Open = open;
         _camera = camera;
@@ -37,11 +37,13 @@ public class GateDevice : NonSolidObject
         _changeInputState(ProcessAction.Pause);
         _camera.GoToCoordinates(X + Width / 2, Y + Height / 2);
         _camera.LockPosition = true;
+        await Task.Delay(500);
         if (Open)
         {
             _gate.CloseGate();
         }
         else _gate.OpenGate();
+        await Task.Delay(100);
         _changeInputState(ProcessAction.Start);
         Open = !Open;
         _camera.LockPosition = false;
