@@ -18,7 +18,7 @@ public class LaserDevice : Trap
     private int _lastMsChanged;
     public LaserDevice(int x, int y, int onMs, int offMs, TextureManager textures, Clock clock) : base(x, y, CreateTexture(textures), false)
     {
-        _ray = new Ray(RayX, RayY, textures);
+        _ray = new Ray(RayX, RayY, textures, this);
         _onMs = onMs; _offMs = offMs;
         _clock = clock;
         _lastMsChanged = clock.PassedMilliSeconds + 2;
