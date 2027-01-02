@@ -11,10 +11,7 @@ public class Texture
     {
         Manager = manager;
         (_baseTextureMap, _textureMap) = GetNewTexture(name, width, height);
-        if (mirror)
-        {
-            Mirror();
-        }
+        if (mirror) Mirror();
     }
     public Texture(string name, TextureManager manager, Direction direction, int amount)
     {
@@ -32,7 +29,7 @@ public class Texture
     public RGB? GetPixelColor(int x, int y)
     {
         if (x < 0 || x >= Width || y < 0 || y >= Height)
-            throw new ArgumentOutOfRangeException();
+            return null;
         return _textureMap[x, y];
     }
     public void Mirror()
@@ -43,10 +40,7 @@ public class Texture
     public void ChangeTexture(string name, int? width = null, int? height = null, bool mirror = false)
     {
         (_baseTextureMap, _textureMap) = GetNewTexture(name, width, height);
-        if (mirror)
-        {
-            Mirror();
-        }
+        if (mirror) Mirror();
     }
     public void ChangeSize(int? width, int? height) => _textureMap = GetExpandedBaseTexture(width ??= BaseWidth, height ??= BaseHeight);
     private (RGB?[,] baseTextureMap, RGB?[,] textureMap) GetNewTexture(string name, int? width, int? height)
@@ -59,7 +53,7 @@ public class Texture
         }
         catch (KeyNotFoundException)
         {
-            textureMap = baseTextureMap = DebuggingTexture(TextureNotFoundWidth, TextureNotFoundHeight);
+            textureMap = baseTextureMap = DebuggingTexture(width ?? TextureNotFoundWidth, height ?? TextureNotFoundHeight);
         }
         return (baseTextureMap, textureMap);
     }
@@ -70,7 +64,7 @@ public class Texture
         RGB?[,] newTextureMap = new RGB?[width, height];
         for (int y = 0; y < height; y++)
         for (int x = 0; x < width; x++)
-            newTextureMap[x, y] = _baseTextureMap[x % BaseWidth, y % BaseHeight];
+            newTextureMap[x, y] = _baseTextureMap[x % BaseWidth, (y + height) % BaseHeight];
         return newTextureMap;
     }
     private static RGB?[,] MirrorLeftRight(RGB?[,] array)
