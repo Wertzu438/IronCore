@@ -44,6 +44,15 @@ internal class Renderer : ProcessBase
             _pairs = CreateMap(value);
         }
     }
+    public void ShowError(string error, int showMs)
+    {
+        ChangeAction(ProcessAction.Pause);
+        Console.ResetColor(); Console.Clear(); _output.Clear();
+        _output.AppendLine($"An Error Occurred: \n{error}");
+        RenderStringBuilder();
+        Thread.Sleep(showMs);
+        ChangeAction(ProcessAction.Start);
+    }
     public bool ValidPairCoordinates(int x, int y) => x >= 0 && y >= 0 && x < PixelMapWidth && y < PixelMapHeight;
     protected override void StartLoop() => _thread.Start();
     private void Loop()
