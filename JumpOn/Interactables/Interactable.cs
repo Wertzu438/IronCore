@@ -17,9 +17,7 @@ public abstract class Interactable : NonSolidObject
     public virtual bool IsLivingEntityInteracting(LivingEntity entity) => _ignoreHalfCoverage || EntityCoveringHalf(entity);
     private bool EntityCoveringHalf(LivingEntity entity)
     {
-        int overlap =
-            Math.Min(entity.X + entity.Width, X + Width) -
-            Math.Max(entity.X, X);
+        int overlap = Math.Min(entity.X + entity.Width, X + Width) - Math.Max(entity.X, X);
         return overlap >= entity.Width / 1.9;
     }
 }
