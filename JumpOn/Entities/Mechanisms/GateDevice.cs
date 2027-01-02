@@ -12,8 +12,8 @@ public class GateDevice : NonSolidObject
     private readonly Gate _gate;
     public GateDevice(int x, int y, TextureManager manager, bool open = false) : base(x, y, 1, GetTexture(manager))
     {
-        _gate = new Gate(X + 2, y + Texture.Height, manager, this);
         Open = open;
+        _gate = new Gate(X + 2, y + Texture.Height, manager, this);
     }
     public bool Open { get; private set; }
     public override void Initialize()
