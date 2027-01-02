@@ -11,12 +11,24 @@ public class Ray : NonSolidObject
     private const string TextureName = "laserPart";
     public Ray(int x, int y, TextureManager textures) : base(x, y, 1, CreateTexture(textures), false) { }
     public override GameObject? Clone(Objects objects) => null;
+    public override void Initialize()
+    {
+        base.Initialize();
+        ChangeHeight();
+    }
     public override void TickUpdate()
     {
+        ChangeHeight();
+    }
+    private void ChangeHeight()
+    {
         GameObject? obj = GetNearestObject(Direction.Down, [typeof(SolidObject), typeof(Ladder)]);
-        if (obj == null)
-            return;
-        int newHeight = obj.Y - Y + 1;
+        int newHeight;
+        if (obj is not null)
+        {
+            newHeight = obj.Y - Y + 1;
+        }
+        else newHeight = Objects.MapHeight - Y + 1;
         if (newHeight == Texture.Height)
             return;
         Texture.ChangeTexture(TextureName, height: newHeight);
