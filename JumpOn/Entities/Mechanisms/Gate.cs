@@ -25,25 +25,25 @@ public class Gate : SolidObject
             Texture.ChangeTexture(TextureName, height: _maxHeight);
     }
     public override GameObject? Clone(Objects objects) => null;
-    public async Task OpenGate()
+    public void OpenGate()
     {
         CurrentlyMoving = true;
         while (Texture.Height - 1 >= 1)
         {
             Texture.ChangeSize(null, Texture.Height - 1);
-            await Task.Delay(20);
+            Task.Delay(20).Wait();
         }
         ChangeVisibility(false);
         CurrentlyMoving = false;
     }
-    public async Task CloseGate()
+    public void CloseGate()
     {
         CurrentlyMoving = true;
         ChangeVisibility(true);
         while (Texture.Height + 1 <= _maxHeight)
         {
             Texture.ChangeSize(null, Texture.Height + 1);
-            await Task.Delay(20);
+            Task.Delay(20).Wait();
         }
         CurrentlyMoving = false;
     }
