@@ -11,57 +11,44 @@ namespace JumpOn.Interactables;
 
 public class Switch : Interactable
 {
-    private const double WaitingIntervalMs = 500;
     private const string TextureName = "switch", KeyName = "E";
+    private const double WaitingIntervalMs = 500;
+    public event EventHandler<EventArgs>? Pulled;
     private readonly MobileInfoBox _infoBox;
     private readonly Key _interactingKey;
-    private readonly GameObject _connectedObject;
-    private readonly Camera _camera;
     private readonly Clock _clock;
-    private bool _interactedLastTick;
-    private int _lastMsPulled;
-    private bool _pulled;
-    public Switch(int x, int y, GameObject connectedObject, Input input, Camera camera, MobileInfoBox infoBox, TextureManager textures, Clock clock) : base(x, y, GetTexture(textures), true)
+    private int _lastPulledMs;
+    public Switch(int x, int y, Input input, MobileInfoBox infoBox, TextureManager textures, Clock clock) : base(x, y, GetTexture(textures), true)
     {
-        _infoBox = infoBox;
+        _lastPulledMs = clock.PassedMilliSeconds;
         _interactingKey = input.Get(KeyName);
-        _connectedObject = connectedObject;
-        _camera = camera;
-        _clock = clock;
-        _lastMsPulled = 0;
-        _interactedLastTick = false;
-        _pulled = false;
-    }
-    private Switch(int x, int y, Texture texture, GameObject connectedObject, Key interactingKey, Camera camera, MobileInfoBox infoBox, Clock clock) : base(x, y, texture, true)
-    {
-        _connectedObject = connectedObject;
-        _interactingKey = interactingKey;
-        _camera = camera;
         _infoBox = infoBox;
         _clock = clock;
-        _lastMsPulled = 0;
-        _pulled = false;
     }
-
+    private Switch(int x, int y, Texture texture, Key interactingKey, MobileInfoBox infoBox, Clock clock) : base(x, y, texture, true)
+    {
+        _lastPulledMs = clock.PassedMilliSeconds;
+        _interactingKey = interactingKey;
+        _infoBox = infoBox;
+        _clock = clock;
+    }
     public override void TickUpdate()
     {
-        UpdateInfoBox(_interactedLastTick);
-        base.TickUpdate();
-        _interactedLastTick = false;
+        if (!IsBordersCollision(out GameObject? obj, [typeof(Player)]) && base.IsLivingEntityInteracting((LivingEntity)obj!))
+            UpdateInfoBox(false);
     }
     public override bool IsLivingEntityInteracting(LivingEntity entity)
     {
-        bool playerInteracting = _interactedLastTick = base.IsLivingEntityInteracting(entity) && entity is Player;
+        bool playerInteracting = IsPlayerInteracting(entity);
         UpdateInfoBox(playerInteracting);
-        if (!playerInteracting || !_interactingKey.Pressed || _lastMsPulled + WaitingIntervalMs > _clock.PassedMilliSeconds)
+        if (!playerInteracting || !_interactingKey.Pressed || _lastPulledMs + WaitingIntervalMs > _clock.PassedMilliSeconds)
             return false;
-        SwipeCameraOnConnectedObject();
-        _lastMsPulled = _clock.PassedMilliSeconds;
-        _pulled = !_pulled;
         Texture.Mirror();
+        _lastPulledMs = _clock.PassedMilliSeconds;
+        Pulled?.Invoke(this, EventArgs.Empty);
         return true;
     }
-    public override GameObject? Clone(Objects objects) => new Switch(X, Y, Texture, objects.Get(objects.Count - 1), _interactingKey, _camera, _infoBox, _clock);
+    public override GameObject? Clone(Objects objects) => new Switch(X, Y, Texture, _interactingKey, _infoBox, _clock);
     private void UpdateInfoBox(bool playerInteracting)
     {
         if (playerInteracting)
@@ -73,19 +60,6 @@ public class Switch : Interactable
             _infoBox.UsedBy = null;
         }
     }
-    private async Task SwipeCameraOnConnectedObject()
-    {
-        if (_camera.CinematicCamera)
-            throw new ArgumentException("Cinematic camera not supported");
-        await Task.Delay(1);
-        _camera.GoToCoordinates(_connectedObject.X + _connectedObject.Width / 2, _connectedObject.Y + _connectedObject.Height / 2);
-        _camera.LockPosition = true;
-        if (!_camera.CinematicCamera)
-            await Task.Delay(100);
-        await Task.Delay(200);
-        _connectedObject.ChangeVisibility();
-        await Task.Delay(200);
-        _camera.LockPosition = false;
-    }
+    private bool IsPlayerInteracting(LivingEntity entity) => base.IsLivingEntityInteracting(entity) && entity is Player;
     private static Texture GetTexture(TextureManager textures) => new Texture(TextureName, textures);
 }
