@@ -28,29 +28,40 @@ public class Engine
     public int FramesPerSecond => _renderer.FramesPerSecond;
     public static bool TerminalInForeground => IsTerminalInForeground();
     public void Run(IGameProject game)
-    {   
-        ProgramState state = ProgramState.Menu;
-        UpdateRenderAction(ProcessAction.Start);
-        UpdateInputAction(ProcessAction.Start);
-        do
+    {
+        try
         {
-            Thread.Sleep(200);
-            state = (state) switch 
+            ProgramState state = ProgramState.Menu;
+            UpdateRenderAction(ProcessAction.Start);
+            UpdateInputAction(ProcessAction.Start);
+            do
             {
-                ProgramState.Menu => game.OpenMenu(),
-                ProgramState.Game => game.PlayGame(),
-                ProgramState.Editor => game.OpenEditor(),
-                _ => throw new NotImplementedException($"Unknown ProgramState: {state}")
-            };
-        } while (state is not ProgramState.Quit);
-        UpdateInputAction(ProcessAction.Stop);
-        UpdateRenderAction(ProcessAction.Stop);
+                Thread.Sleep(200);
+                state = (state) switch
+                {
+                    ProgramState.Menu => game.OpenMenu(),
+                    ProgramState.Game => game.PlayGame(),
+                    ProgramState.Editor => game.OpenEditor(),
+                    _ => throw new NotImplementedException($"Unknown ProgramState: {state}")
+                };
+            } while (state is not ProgramState.Quit);
+        }
+        catch (Exception e)
+        {
+            ShowError(e.ToString());
+        }
+        finally
+        {
+            UpdateInputAction(ProcessAction.Stop);
+            UpdateRenderAction(ProcessAction.Stop);
+        }
     }
     public void SetRenderScene(Scene scene)
     {
         scene.Update(0, true);
         _renderer.SetScene = scene;
     }
+    public void ShowError(string error, int showMs = 5000) => _renderer.ShowError(error, showMs);
     public void UpdateRenderAction(ProcessAction newAction) => _renderer.ChangeAction(newAction);
     public void UpdateInputAction(ProcessAction newAction) => Input.ChangeAction(newAction);
     public static bool Contains<T>(T searchedType, T[] types) => types.Contains(searchedType);
