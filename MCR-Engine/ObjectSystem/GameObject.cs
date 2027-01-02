@@ -10,7 +10,7 @@ public abstract class GameObject : IComparable<GameObject>
     protected readonly bool HasCollision;
     protected readonly Texture Texture;
     protected double CurrentX,  CurrentY;
-    protected Objects? Objects;
+    protected Objects Objects;
     private int _layer;
     internal GameObject(int x, int y, Texture texture, int layer, bool collision)
     {
@@ -59,41 +59,13 @@ public abstract class GameObject : IComparable<GameObject>
             return layerCompare;
         return (Width * Height).CompareTo(other.Width * other.Height);
     }
-    public int GetDistanceToNextObject(Direction direction, bool onlyWithCollision, Type[]? searchFor = null)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.GetDistanceToNextObject(this, direction, onlyWithCollision, searchFor);
-    }
-    public GameObject? GetNearestObject(Direction direction, Type[] searchFor)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.GetNearestObject(this, direction, searchFor);
-    }
-    public bool IsBordersCollision(out GameObject? collidedGameObject, Type[]? searchFor = null)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.Collision(this, false, out collidedGameObject, searchFor);
-    }
-    public bool IsBordersCollision(GameObject otherGameObject)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.Collision(this, otherGameObject, false);
-    }
-    public bool IsExactCollision(out GameObject? collidedGameObject, Type[]? searchFor = null)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.Collision(this, true, out collidedGameObject, searchFor);
-    }
-    public bool IsExactCollision(GameObject otherGameObject)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.Collision(this, otherGameObject, true);
-    }
-    public bool OnScene(Direction? searchingDirection = null)
-    {
-        ArgumentNullException.ThrowIfNull(Objects);
-        return Objects.ObjectOnScene(this, searchingDirection);
-    }
+    public int GetDistanceToNextObject(Direction direction, bool onlyWithCollision, Type[]? searchFor = null) => Objects.GetDistanceToNextObject(this, direction, onlyWithCollision, searchFor);
+    public GameObject? GetNearestObject(Direction direction, Type[] searchFor) => Objects.GetNearestObject(this, direction, searchFor);
+    public bool IsBordersCollision(out GameObject? collidedGameObject, Type[]? searchFor = null) => Objects.Collision(this, false, out collidedGameObject, searchFor);
+    public bool IsBordersCollision(GameObject otherGameObject) => Objects.Collision(this, otherGameObject, false);
+    public bool IsExactCollision(out GameObject? collidedGameObject, Type[]? searchFor = null) => Objects.Collision(this, true, out collidedGameObject, searchFor);
+    public bool IsExactCollision(GameObject otherGameObject) => Objects.Collision(this, otherGameObject, true);
+    public bool OnScene(Direction? searchingDirection = null) => Objects.ObjectOnScene(this, searchingDirection);
     public void SetObjectManager(Objects objects) => Objects = objects ?? throw new InvalidOperationException("Sprite manager is not set.");
     public void ChangeVisibility(bool? value = null) => Visible = value ?? !Visible;
     public RGB? GetColor(int x, int y) => Texture.GetPixelColor(x, y);
