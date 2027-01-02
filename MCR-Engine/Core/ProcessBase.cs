@@ -28,7 +28,7 @@ public abstract class ProcessBase
             Action = newAction;
             WaitForProcessState(ProcessState.Stopped);
         }
-        else throw new ArgumentException("Invalid action");
+        else throw new ArgumentException($"Invalid action: {newAction}; Old Action: {Action}; State: {State}");
     }
     protected abstract void StartLoop();
     private void WaitForProcessState(ProcessState state)
